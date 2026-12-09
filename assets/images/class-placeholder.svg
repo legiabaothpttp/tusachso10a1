@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360" role="img" aria-labelledby="title">
+  <title id="title">Khung placeholder ảnh tập thể lớp 10A1</title>
+  <rect width="800" height="360" fill="#cadfd5"/>
+  <path d="M0 242 132 158l92 54 111-115 127 136 89-78 90 63 159-86v228H0Z" fill="#527a66"/>
+  <path d="M0 273c131-17 224 15 356-1s279-15 444 2v86H0Z" fill="#286762"/>
+  <g fill="#f1d59a"><circle cx="168" cy="193" r="15"/><circle cx="211" cy="198" r="15"/><circle cx="255" cy="194" r="15"/><circle cx="298" cy="202" r="15"/><circle cx="342" cy="194" r="15"/><circle cx="386" cy="200" r="15"/><circle cx="430" cy="195" r="15"/><circle cx="474" cy="203" r="15"/><circle cx="518" cy="196" r="15"/><circle cx="562" cy="204" r="15"/></g>
+  <path d="M146 260c1-32 8-47 22-47s22 15 23 47m-2 0c1-32 8-47 22-47s22 15 23 47m-2 0c1-32 8-47 22-47s22 15 23 47m-2 0c1-32 8-47 22-47s22 15 23 47m-2 0c1-32 8-47 22-47s22 15 23 47m-2 0c1-32 8-47 22-47s22 15 23 47m-2 0c1-32 8-47 22-47s22 15 23 47m-2 0c1-32 8-47 22-47s22 15 23 47m-2 0c1-32 8-47 22-47s22 15 23 47m-2 0c1-32 8-47 22-47s22 15 23 47" fill="none" stroke="#d5e3d5" stroke-width="14" stroke-linecap="round"/>
+  <rect x="0" y="0" width="800" height="360" fill="#0d4748" opacity=".12"/>
+  <text x="400" y="326" fill="#fff9e8" font-family="Arial,sans-serif" font-size="17" text-anchor="middle" letter-spacing="4">THAY BẰNG ẢNH TẬP THỂ LỚP 10A1</text>
+</svg>

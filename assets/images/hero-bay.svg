@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 520" role="img" aria-labelledby="title">
+  <title id="title">Minh họa vịnh biển Quảng Ninh</title>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#b5cec1"/><stop offset="1" stop-color="#e0d9bd"/></linearGradient>
+    <linearGradient id="water" x2="0" y2="1"><stop stop-color="#4f9187"/><stop offset="1" stop-color="#164f54"/></linearGradient>
+    <linearGradient id="rock" x2="1" y2="1"><stop stop-color="#315f56"/><stop offset="1" stop-color="#173f3d"/></linearGradient>
+  </defs>
+  <rect width="700" height="520" fill="#d3d9c8"/>
+  <rect width="700" height="340" fill="url(#sky)"/>
+  <circle cx="524" cy="112" r="44" fill="#ebcf93" opacity=".8"/>
+  <path d="M0 266 86 202l60 36 83-84 91 103 83-59 94 78 70-76 133 91v72H0Z" fill="#7d9a83" opacity=".62"/>
+  <path d="M0 310 96 254l76 27 91-107 83 126 78-74 76 48 78-99 122 95v75H0Z" fill="url(#rock)"/>
+  <path d="M0 329c94-19 151 10 238 0s167-15 245 0 143 7 217-4v195H0Z" fill="url(#water)"/>
+  <path d="M0 375c118-18 205 20 323 4s245-12 377 1M0 429c108-15 207 12 331 2s240-10 369 2M0 477c143-10 218 9 349 0s220-7 351 1" fill="none" stroke="#abd0bc" stroke-width="2" opacity=".48"/>
+  <path d="M104 311c4-62 23-98 45-102 21 5 31 44 31 104m106-1c4-94 32-147 59-151 30 7 43 71 43 154m147-2c2-66 23-111 47-114 25 6 36 56 36 117" fill="#234c45"/>
+  <path d="M106 312h73m109 0h105m145 0h94" stroke="#d7b77b" stroke-width="2" opacity=".8"/>
+  <g fill="#e9ddbd" opacity=".75"><circle cx="52" cy="75" r="2"/><circle cx="160" cy="124" r="2"/><circle cx="622" cy="183" r="2"/><circle cx="395" cy="67" r="2"/><circle cx="270" cy="49" r="1.5"/></g>
+</svg>

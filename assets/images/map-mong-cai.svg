@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-labelledby="title">
+  <title id="title">Bản đồ minh họa hành trình khám phá Quảng Ninh</title>
+  <rect width="800" height="600" fill="#e2ece2"/>
+  <path d="M0 0h800v600H0Z" fill="#e9eee4"/>
+  <path d="M522-30c-19 67 22 107-7 167s-18 104 10 148-5 80 22 126 14 112 57 219h196V-30Z" fill="#bedbd0"/>
+  <path d="M530-10c-20 62 22 105-7 161s-18 100 10 144-5 79 22 124 15 114 57 203" fill="none" stroke="#78aaa0" stroke-width="3"/>
+  <path d="M163 71c123 49 177 7 261 54s45 96 96 126-35 93 9 143-75 87-61 151" fill="none" stroke="#d09160" stroke-width="4" stroke-dasharray="9 10"/>
+  <path d="M193 75c61 51 84 105 85 165s39 96 87 111 19 88 61 133" fill="none" stroke="#8eb2a0" stroke-width="2" stroke-dasharray="3 9"/>
+  <g fill="#a34e3c"><circle cx="163" cy="71" r="9"/><circle cx="421" cy="125" r="9"/><circle cx="520" cy="251" r="9"/><circle cx="468" cy="555" r="9"/></g>
+  <g fill="#163f40" font-family="Arial,sans-serif"><text x="183" y="73" font-size="21" font-weight="700">MÓNG CÁI 2</text><text x="439" y="127" font-size="17">Tiên Yên</text><text x="539" y="256" font-size="17">Vịnh Hạ Long</text><text x="488" y="560" font-size="17">Đông Triều</text></g>
+  <text x="54" y="505" fill="#52766b" font-family="Georgia,serif" font-size="38">Phía Đông</text>
+  <text x="56" y="540" fill="#52766b" font-family="Georgia,serif" font-size="38">địa đầu Tổ quốc</text>
+  <text x="57" y="570" fill="#84988c" font-family="Arial,sans-serif" font-size="12" letter-spacing="3">QUẢNG NINH · VIỆT NAM</text>
+  <path d="m675 55 13-27 13 27h-10v36h-7V55Z" fill="#285854"/>
+  <text x="683" y="108" fill="#285854" font-family="Arial,sans-serif" font-size="12">BẮC</text>
+</svg>

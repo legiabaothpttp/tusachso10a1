@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 620" role="img" aria-labelledby="title">
+  <title id="title">Tranh minh họa phố biển Quảng Ninh</title>
+  <rect width="650" height="620" fill="#f0d7b1"/><circle cx="504" cy="144" r="52" fill="#b75b45"/>
+  <path d="M0 373c127-19 218 16 320 2s223-19 330 0v245H0Z" fill="#37817a"/>
+  <path d="M0 418c137-12 223 11 330 1s207-13 320 1M0 482c122-12 235 13 330 0s208-10 320 0M0 549c130-11 213 8 330 1s215-11 320 0" fill="none" stroke="#c5e1d1" stroke-width="3" opacity=".7"/>
+  <path d="M53 357V228h92v129m17 0V176h113v181m17 0V234h78v123m21 0V194h130v163m17 0V252h67v105Z" fill="#3e7060"/>
+  <path d="M76 257h18m26 0h12m-53 34h18m26 0h12m-51-80 22-29 24 29m21 19 33-41 37 41m-58 43h19m27 0h19m-91 35h20m26 0h19m83-62h20m26 0h20m-66 34h20m26 0h20" stroke="#f3d08e" stroke-width="5"/>
+  <path d="M322 354V297h68v57m-44-35h20m-20 20h20" fill="#ad5945"/>
+  <text x="42" y="78" fill="#315d51" font-family="Arial,sans-serif" font-size="16" letter-spacing="4">TÁC PHẨM 02 · LỚP 10A1</text>
+  <text x="42" y="584" fill="#fff7e6" font-family="Georgia,serif" font-size="31">Phố biển trong mắt em</text>
+</svg>

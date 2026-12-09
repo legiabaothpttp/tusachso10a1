@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 620" role="img" aria-labelledby="title">
+  <title id="title">Tranh minh họa Vịnh xanh quê em</title>
+  <rect width="650" height="620" fill="#d9e9df"/><circle cx="495" cy="145" r="61" fill="#e0b56c"/>
+  <path d="M0 384 105 285l93 51 88-168 92 192 82-107 70 58 120-90v218H0Z" fill="#386e5b"/>
+  <path d="M0 405c115-15 220 21 331 2s207-16 319 1v212H0Z" fill="#2c7772"/>
+  <path d="M45 457c118-19 215 16 337 0s177-12 232 0M37 516c104-13 222 10 319 0s198-10 260 0M20 570c145-12 225 13 348 1s186-9 248-1" fill="none" stroke="#d2e6d3" stroke-width="3" opacity=".65"/>
+  <path d="M162 366c4-87 30-146 61-148 31 5 45 67 48 148m116-4c3-66 22-108 48-110 25 5 39 52 41 110" fill="#28554b"/>
+  <text x="45" y="72" fill="#315f55" font-family="Arial,sans-serif" font-size="16" letter-spacing="4">TÁC PHẨM 01 · LỚP 10A1</text>
+  <text x="45" y="580" fill="#fff8e9" font-family="Georgia,serif" font-size="31">Vịnh xanh quê em</text>
+</svg>

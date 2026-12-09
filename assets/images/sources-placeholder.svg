@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 220" role="img" aria-labelledby="title">
+  <title id="title">Minh họa khung tài liệu và nguồn tư liệu</title>
+  <rect width="800" height="220" fill="#dce8df"/>
+  <g transform="translate(200 35) rotate(-6 100 80)"><rect width="190" height="150" rx="3" fill="#fffdf5"/><path d="M22 37h143M22 55h126M22 73h140M22 91h112" stroke="#8ca89b" stroke-width="5"/><circle cx="47" cy="120" r="13" fill="#d3ae6e"/><path d="M70 121h75" stroke="#ad6653" stroke-width="5"/></g>
+  <g transform="translate(415 30) rotate(7 100 80)"><rect width="190" height="150" rx="3" fill="#164e4d"/><path d="M24 39h142M24 57h116M24 75h132" stroke="#b9d3c3" stroke-width="4"/><circle cx="140" cy="120" r="18" fill="#d6b56f"/><path d="m130 120 7 7 14-17" fill="none" stroke="#164e4d" stroke-width="4"/></g>
+  <text x="400" y="205" fill="#527369" font-family="Arial,sans-serif" font-size="12" text-anchor="middle" letter-spacing="3">TƯ LIỆU ĐƯỢC KIỂM CHỨNG · GHI RÕ NGUỒN</text>
+</svg>

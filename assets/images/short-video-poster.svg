@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 500" role="img" aria-labelledby="title">
+  <title id="title">Ảnh bìa video ngắn khám phá Hạ Long</title>
+  <defs><linearGradient id="s" x2="0" y2="1"><stop stop-color="#b9d1c1"/><stop offset="1" stop-color="#e8d4a9"/></linearGradient></defs>
+  <rect width="700" height="500" fill="url(#s)"/><circle cx="551" cy="118" r="43" fill="#d2a967"/>
+  <path d="M0 320 107 203l75 58 99-150 110 196 85-95 87 66 137-109v331H0Z" fill="#315e50"/>
+  <path d="M0 351c137-19 221 18 347 1s218-13 353 2v146H0Z" fill="#1b6260"/>
+  <path d="M0 408c100-13 185 11 293 1s242-10 407 1" fill="none" stroke="#b6d2c2" stroke-width="2" opacity=".65"/>
+  <text x="55" y="78" fill="#174c46" font-family="Arial,sans-serif" font-size="14" letter-spacing="4">45 SECONDS · ONE HOMELAND</text>
+  <text x="52" y="445" fill="#fffaf0" font-family="Georgia,serif" font-size="36">Giữa lòng di sản</text>
+</svg>

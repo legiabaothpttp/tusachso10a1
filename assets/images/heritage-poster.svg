@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" role="img" aria-labelledby="title">
+  <title id="title">Áp phích mẫu về gìn giữ di sản</title>
+  <defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#0b4648"/><stop offset="1" stop-color="#1b7771"/></linearGradient></defs>
+  <rect width="900" height="600" fill="url(#bg)"/>
+  <circle cx="690" cy="156" r="84" fill="#d4ae69" opacity=".9"/>
+  <path d="M0 395 132 310l120 66 138-175 123 172 114-92 115 73 158-92v338H0Z" fill="#184e48"/>
+  <path d="M0 440c147-25 235 12 379-5s316-24 521 0v165H0Z" fill="#0c3d42"/>
+  <path d="M65 483h770M105 528h680" stroke="#6ea097" stroke-width="2" opacity=".4"/>
+  <text x="70" y="115" fill="#e1c582" font-family="Arial,sans-serif" font-size="17" letter-spacing="7">TỰ HÀO DI SẢN QUẢNG NINH</text>
+  <text x="67" y="196" fill="#fffdf3" font-family="Georgia,serif" font-size="62">Giữ màu xanh</text>
+  <text x="67" y="270" fill="#fffdf3" font-family="Georgia,serif" font-size="62">cho mai sau.</text>
+  <text x="71" y="315" fill="#d2e0d6" font-family="Arial,sans-serif" font-size="17" letter-spacing="2">DI SẢN LÀ KÝ ỨC, LÀ TRÁCH NHIỆM CỦA CHÚNG TA</text>
+  <text x="72" y="560" fill="#d9c58f" font-family="Arial,sans-serif" font-size="13" letter-spacing="4">LỚP 10A1 · TRƯỜNG THPT TRẦN PHÚ · 2026</text>
+</svg>

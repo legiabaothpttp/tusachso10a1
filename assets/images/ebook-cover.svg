@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 620" role="img" aria-labelledby="title">
+  <title id="title">Bìa e-book Em vẽ thành phố Quảng Ninh</title>
+  <defs><linearGradient id="cover" x2="0" y2="1"><stop stop-color="#0d5758"/><stop offset="1" stop-color="#123e44"/></linearGradient><linearGradient id="water" x2="0" y2="1"><stop stop-color="#59a69a"/><stop offset="1" stop-color="#174f56"/></linearGradient></defs>
+  <rect width="460" height="620" fill="url(#cover)"/>
+  <circle cx="355" cy="182" r="60" fill="#d6b66e"/>
+  <path d="M0 333 74 260l63 36 80-134 83 166 53-89 66 67 41-31v182H0Z" fill="#2a6658"/>
+  <path d="M0 374c76-15 147 11 231 0s151-10 229 1v245H0Z" fill="url(#water)"/>
+  <path d="M0 442c87-12 153 10 229 1s151-10 231 1M0 509c101-11 160 10 231 1s143-9 229 0M0 568c93-8 154 7 231 0s147-8 229 0" fill="none" stroke="#b0d1b9" stroke-width="2" opacity=".5"/>
+  <path d="M46 35h368v2H46Z" fill="#d6b66e"/>
+  <text x="42" y="82" fill="#ead49c" font-family="Arial,sans-serif" font-size="12" letter-spacing="4">TỦ SÁCH SỐ · LỚP 10A1</text>
+  <text x="39" y="150" fill="#fff8e9" font-family="Georgia,serif" font-size="39">Em vẽ thành phố</text>
+  <text x="39" y="198" fill="#e1c27c" font-family="Georgia,serif" font-size="52">Quảng Ninh</text>
+  <text x="43" y="246" fill="#d5e3d8" font-family="Arial,sans-serif" font-size="12" letter-spacing="2">DI SẢN · ƯỚC MƠ · NGÀY MAI</text>
+  <text x="43" y="584" fill="#e1d3ac" font-family="Arial,sans-serif" font-size="10" letter-spacing="2">TRƯỜNG THPT TRẦN PHÚ · 2026</text>
+</svg>

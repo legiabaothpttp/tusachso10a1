@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-labelledby="title">
+  <title id="title">Bưu thiếp minh họa vịnh Hạ Long</title>
+  <defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#e5c992"/><stop offset="1" stop-color="#f0ddba"/></linearGradient><linearGradient id="sea" x2="0" y2="1"><stop stop-color="#39847d"/><stop offset="1" stop-color="#124c50"/></linearGradient></defs>
+  <rect width="800" height="600" fill="#f3ead7"/><rect x="22" y="22" width="756" height="556" fill="url(#sky)"/>
+  <circle cx="637" cy="144" r="47" fill="#b76046"/>
+  <path d="M22 347 139 244l85 53 130-139 106 164 83-86 104 76 131-91v357H22Z" fill="#3c6859"/>
+  <path d="M22 374c123-17 215 10 350 0s271-14 406 1v203H22Z" fill="url(#sea)"/>
+  <path d="M80 425c129-14 194 13 311 1s206-12 318 0M94 483c105-11 184 9 285 2s222-9 323 2" fill="none" stroke="#c3d6c3" stroke-width="2" opacity=".5"/>
+  <text x="60" y="82" fill="#194b46" font-family="Arial,sans-serif" font-size="14" letter-spacing="5">POSTCARD FROM QUANG NINH</text>
+  <text x="60" y="535" fill="#f4e8c9" font-family="Georgia,serif" font-size="31">Vịnh xanh kể chuyện</text>
+  <text x="61" y="558" fill="#d6e4d7" font-family="Arial,sans-serif" font-size="12" letter-spacing="2">HA LONG BAY · VIET NAM</text>
+</svg>
