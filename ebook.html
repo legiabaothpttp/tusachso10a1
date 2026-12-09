@@ -1,0 +1,936 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#073f42">
+  <title>Nét Cọ Thanh Xuân Nơi Địa Đầu | E-book 10A1</title>
+  <meta name="description" content="E-book tương tác ba ngôn ngữ của Chi đoàn 10A1 – Trường THPT Trần Phú, Quảng Ninh.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --teal: #0d5557;
+      --deep: #073d40;
+      --jade: #2f7770;
+      --gold: #d6ad62;
+      --paper: #fffdf5;
+      --ink: #173f40;
+      --muted: #697a72;
+      --shadow: rgba(18, 58, 55, .22);
+    }
+
+    * { box-sizing: border-box; }
+    html, body { width: 100%; height: 100%; }
+    body {
+      margin: 0;
+      overflow: hidden;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 12% 12%, rgba(213,177,105,.17), transparent 18rem),
+        radial-gradient(circle at 88% 82%, rgba(63,139,130,.18), transparent 23rem),
+        linear-gradient(135deg,#dce8df 0%,#edf1e6 48%,#d2dfd5 100%);
+      font-family: "Be Vietnam Pro", sans-serif;
+    }
+
+    button { font: inherit; }
+    .app {
+      display: grid;
+      grid-template-rows: 66px minmax(0,1fr) 62px;
+      width: 100%;
+      height: 100dvh;
+      min-height: 500px;
+    }
+    .topbar, .bottombar {
+      position: relative;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 clamp(16px,3vw,42px);
+      background: rgba(250,248,238,.88);
+      backdrop-filter: blur(12px);
+    }
+    .topbar { border-bottom: 1px solid rgba(12,78,78,.1); }
+    .bottombar { border-top: 1px solid rgba(12,78,78,.1); }
+    .brand { display:flex; align-items:center; gap:10px; min-width:0; }
+    .brand-mark {
+      display:grid; width:38px; height:38px; flex:0 0 38px; place-items:center;
+      border:1px solid var(--gold); border-radius:50%; color:var(--gold);
+      font:11px "Lora",serif;
+    }
+    .brand-copy { display:grid; line-height:1.15; }
+    .brand-copy strong { font-size:10px; letter-spacing:.13em; }
+    .brand-copy small { margin-top:4px; color:var(--muted); font-size:8px; letter-spacing:.08em; }
+    .top-actions { display:flex; align-items:center; gap:7px; }
+    .icon-button {
+      display:grid; width:36px; height:36px; place-items:center; border:1px solid rgba(13,85,87,.15);
+      border-radius:50%; color:var(--teal); background:rgba(255,255,255,.62); cursor:pointer;
+    }
+    .icon-button:hover { border-color:var(--gold); background:#fffdf5; }
+    .language-switch { display:flex; gap:3px; padding:3px; border:1px solid rgba(13,85,87,.13); border-radius:30px; background:rgba(255,255,255,.48); }
+    .language-button {
+      min-height:30px; padding:5px 10px; border:0; border-radius:24px; color:#5f746d;
+      background:transparent; font-size:9px; font-weight:700; cursor:pointer; white-space:nowrap;
+    }
+    .language-button[aria-pressed="true"] { color:#fff; background:var(--teal); }
+    .contents-wrap { position:relative; }
+    .contents-button {
+      height:36px; padding:0 12px; border:1px solid rgba(13,85,87,.16); color:var(--teal);
+      background:#fffdf5; font-size:9px; font-weight:700; cursor:pointer;
+    }
+    .contents-menu {
+      position:absolute; top:calc(100% + 9px); right:0; z-index:50; width:min(340px,calc(100vw - 28px));
+      max-height:min(65vh,520px); padding:8px; overflow:auto; border:1px solid rgba(13,85,87,.12);
+      background:#fffdf5; box-shadow:0 16px 38px rgba(7,61,64,.18);
+    }
+    .contents-menu[hidden] { display:none; }
+    .contents-menu button {
+      display:flex; align-items:center; gap:10px; width:100%; padding:11px 9px; border:0;
+      border-bottom:1px solid rgba(13,85,87,.08); color:var(--ink); background:transparent;
+      text-align:left; font-size:10px; cursor:pointer;
+    }
+    .contents-menu button:hover, .contents-menu button[aria-current="page"] { color:var(--teal); background:#eaf1e9; }
+    .contents-menu button span { min-width:25px; color:#a27e45; font-family:"Lora",serif; }
+
+    .stage { display:grid; min-width:0; min-height:0; place-items:center; padding:10px 18px; perspective:1800px; }
+    .book-shell {
+      position:relative; width:min(1500px,calc(100vw - 36px)); height:100%; min-height:0;
+      filter:drop-shadow(0 19px 30px var(--shadow)); perspective:1800px;
+    }
+    .book { position:absolute; inset:0; transform-style:preserve-3d; }
+    .book::before {
+      position:absolute; z-index:2; top:1%; bottom:1%; left:50%; width:32px; content:"";
+      background:linear-gradient(90deg,rgba(42,75,67,.18),transparent 35%,transparent 65%,rgba(42,75,67,.18));
+      transform:translateX(-50%); pointer-events:none;
+    }
+    .spread {
+      position:absolute; z-index:5; inset:0; display:grid; grid-template-columns:1fr 1fr;
+      overflow:hidden; border-radius:7px; background:var(--paper);
+    }
+    .spread::after {
+      position:absolute; z-index:20; top:0; bottom:0; left:50%; width:1px; content:"";
+      background:rgba(42,75,67,.13); box-shadow:-12px 0 26px rgba(35,72,65,.07),12px 0 26px rgba(35,72,65,.07);
+      pointer-events:none;
+    }
+    .leaf {
+      position:absolute; z-index:12; top:0; left:50%; width:50%; height:100%; visibility:hidden;
+      transform-style:preserve-3d; transform-origin:left center;
+      transition:transform .78s cubic-bezier(.2,.68,.22,1),z-index 0s .39s; pointer-events:none;
+    }
+    .leaf.turning-next { z-index:40; visibility:visible; pointer-events:auto; transform:rotateY(-180deg); }
+    .leaf.turning-prev { z-index:40; visibility:visible; pointer-events:auto; transform:rotateY(0deg); }
+    .leaf-face { position:absolute; inset:0; overflow:hidden; backface-visibility:hidden; background:var(--paper); }
+    .leaf-face.back { transform:rotateY(180deg); }
+
+    .page { position:relative; width:100%; height:100%; min-width:0; overflow:hidden; }
+    .left-page { border-right:1px solid rgba(13,85,87,.08); }
+    .right-page { border-left:1px solid rgba(13,85,87,.08); }
+    .art-page { background:#d8e6dc; }
+    .art-page > img {
+      position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
+    }
+    .art-fallback {
+      position:absolute; inset:0; display:grid; place-items:center; overflow:hidden; color:#fff;
+      text-align:center;
+      background:
+        radial-gradient(circle at 72% 21%,rgba(239,207,136,.95) 0 8%,transparent 8.5%),
+        linear-gradient(150deg,transparent 55%,rgba(237,220,172,.28) 55% 57%,transparent 57%),
+        linear-gradient(145deg,#7cae9f 0 42%,#285f61 42% 67%,#123f43 67%);
+    }
+    .art-fallback::before,.art-fallback::after {
+      position:absolute; bottom:16%; width:68%; height:38%; content:""; border:1px solid rgba(244,229,190,.34);
+      border-radius:50% 50% 8% 8%; transform:rotate(-8deg); background:rgba(18,67,68,.4);
+    }
+    .art-fallback::after { right:-22%; bottom:25%; width:62%; transform:rotate(13deg); }
+    .fallback-copy {
+      position:relative; z-index:1; max-width:76%; padding:14px 18px; border:1px solid rgba(255,255,255,.35);
+      background:rgba(7,61,64,.36); backdrop-filter:blur(4px);
+    }
+    .fallback-copy strong { display:block; font:500 clamp(20px,2.4vw,36px)/1.2 "Lora",serif; }
+    .fallback-copy small { display:block; margin-top:8px; font-size:9px; letter-spacing:.16em; }
+    .art-caption {
+      position:absolute; right:0; bottom:0; left:0; z-index:3; padding:18px 22px 19px;
+      color:white; background:linear-gradient(transparent,rgba(4,38,40,.82)); font:italic 12px/1.6 "Lora",serif;
+    }
+    .art-caption::before { display:block; width:34px; height:2px; margin-bottom:9px; content:""; background:var(--gold); }
+    .cover-art { background:var(--deep); }
+    .cover-art > img { object-fit:contain; background:#174c4c; }
+
+    .text-page {
+      display:flex; flex-direction:column; padding:clamp(28px,4vw,62px) clamp(28px,4.4vw,68px);
+      background:
+        radial-gradient(circle at 100% 100%,rgba(79,151,139,.055),transparent 13rem),
+        linear-gradient(135deg,rgba(229,199,132,.09),transparent 24%),var(--paper);
+    }
+    .chapter-label {
+      display:flex; align-items:center; gap:9px; margin:0 0 14px; color:#9a7542;
+      font-size:9px; font-weight:700; letter-spacing:.16em; text-transform:uppercase;
+    }
+    .chapter-label::before { width:28px; height:1px; content:""; background:var(--gold); }
+    .page-title {
+      margin:0 0 13px; color:var(--teal); font:500 clamp(26px,3vw,44px)/1.18 "Lora",serif;
+      letter-spacing:-.025em;
+    }
+    .page-subtitle { margin:-5px 0 18px; color:#8f7955; font:italic 14px "Lora",serif; }
+    .caption-label { margin:5px 0 5px; color:#9a7542; font-size:8px; font-weight:700; letter-spacing:.13em; text-transform:uppercase; }
+    .page-caption { margin:0 0 17px; color:#4e6d65; font:italic 15px/1.75 "Lora",serif; }
+    .body-copy { margin:0; color:#344f4c; font:400 clamp(14px,1.14vw,17px)/1.86 "Be Vietnam Pro",sans-serif; }
+    .body-copy p { margin:0 0 13px; }
+    .body-copy p:last-child { margin-bottom:0; }
+    .reading-controls { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:auto; padding-top:22px; }
+    .read-button,.stop-button {
+      display:inline-flex; align-items:center; gap:7px; min-height:38px; padding:0 13px;
+      border:1px solid rgba(13,85,87,.18); border-radius:30px; color:var(--teal);
+      background:#fff; font-size:10px; font-weight:700; cursor:pointer;
+    }
+    .read-button:hover,.stop-button:hover { border-color:var(--gold); background:#fff9eb; }
+    .stop-button { color:#8a6250; }
+    .read-button.is-speaking { color:white; background:var(--teal); }
+    .page-number {
+      position:absolute; right:18px; bottom:12px; color:rgba(13,85,87,.45);
+      font:12px "Lora",serif;
+    }
+
+    .cover-left { background:linear-gradient(145deg,#66988b,#0d4c50); }
+    .cover-left > img { object-fit:cover; }
+    .cover-left::after {
+      position:absolute; inset:45% 0 0; content:""; background:linear-gradient(transparent,rgba(4,37,40,.64));
+    }
+    .cover-right {
+      display:flex; flex-direction:column; justify-content:center; padding:clamp(30px,5vw,76px);
+      color:#fffdf2; text-align:left;
+      background:
+        radial-gradient(circle at 78% 12%,rgba(231,196,119,.32),transparent 12rem),
+        linear-gradient(145deg,#2c736b,#0d4448 72%);
+    }
+    .cover-right .chapter-label { color:#ead29b; }
+    .cover-right .page-title { max-width:580px; color:#fffdf2; font-size:clamp(32px,4.1vw,60px); }
+    .cover-subtitle { margin:0 0 25px; color:#ebd39b; font:italic clamp(14px,1.5vw,20px)/1.5 "Lora",serif; }
+    .cover-author { margin:0; color:#d5e4d8; font-size:12px; line-height:1.8; }
+    .cover-note { margin-top:36px; color:#c0d2c8; font-size:9px; letter-spacing:.16em; }
+
+    .source-page { background:
+      radial-gradient(circle at 50% 22%,rgba(227,190,115,.32),transparent 14rem),
+      linear-gradient(150deg,#3e7c73 0 38%,#123f43 38%); }
+    .source-page .art-fallback { background:transparent; }
+    .source-page .art-fallback::before { width:54%; height:52%; bottom:18%; border-radius:50%; }
+    .source-page .art-fallback::after { width:30%; height:62%; bottom:12%; right:15%; border-radius:50% 50% 0 0; }
+    .source-list { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:20px 0 14px; }
+    .source-item { padding:12px 13px; border-left:2px solid var(--gold); background:rgba(232,239,229,.74); }
+    .source-item strong { display:block; margin-bottom:4px; color:var(--ink); font-size:10px; }
+    .source-item span { display:block; color:var(--muted); font-size:9px; line-height:1.6; }
+
+    .bottombar { gap:16px; }
+    .progress-area { display:flex; align-items:center; gap:12px; min-width:0; }
+    .progress-track { width:min(170px,18vw); height:2px; overflow:hidden; background:#d7e1d8; }
+    .progress-fill { display:block; width:0; height:100%; background:var(--gold); transition:width .35s ease; }
+    .page-count { min-width:90px; color:var(--muted); font:12px "Lora",serif; white-space:nowrap; }
+    .nav-buttons { display:flex; align-items:center; gap:8px; }
+    .nav-button {
+      display:flex; align-items:center; gap:8px; height:40px; padding:0 15px; border:1px solid rgba(13,85,87,.16);
+      color:var(--teal); background:#fffdf5; font-size:10px; font-weight:700; cursor:pointer;
+    }
+    .nav-button.primary { border-color:var(--teal); color:#fff; background:var(--teal); }
+    .nav-button:disabled { opacity:.38; cursor:not-allowed; }
+    .hint { color:#8c9b94; font-size:8px; letter-spacing:.05em; white-space:nowrap; }
+    .toast {
+      position:fixed; z-index:60; right:18px; bottom:76px; max-width:330px; padding:11px 14px;
+      color:white; background:var(--deep); box-shadow:0 8px 24px rgba(7,61,64,.18); font-size:10px;
+      opacity:0; transform:translateY(8px); transition:.25s ease; pointer-events:none;
+    }
+    .toast.show { opacity:1; transform:translateY(0); }
+
+    @media (max-width:1000px) {
+      .language-button { padding:5px 7px; font-size:8px; }
+      .text-page { padding:28px 30px; }
+      .body-copy { font-size:14px; line-height:1.72; }
+      .page-title { font-size:clamp(25px,3.3vw,35px); }
+    }
+    @media (max-width:760px) {
+      html,body { height:auto; min-height:100%; }
+      body { overflow:auto; }
+      .app { display:grid; grid-template-rows:64px auto 62px; height:auto; min-height:100dvh; }
+      .topbar { padding:0 12px; gap:8px; }
+      .brand { gap:7px; }
+      .brand-mark { width:33px; height:33px; flex-basis:33px; font-size:9px; }
+      .brand-copy strong { font-size:8px; }
+      .brand-copy small { display:none; }
+      .top-actions { gap:4px; }
+      .language-switch { gap:1px; }
+      .language-button { min-height:28px; padding:4px 6px; font-size:0; }
+      .language-button::first-letter { font-size:14px; }
+      .contents-button { width:34px; padding:0; overflow:hidden; font-size:0; }
+      .contents-button::before { content:"☷"; font-size:17px; }
+      .icon-button { width:31px; height:31px; }
+      #sound-stop { display:none; }
+      .stage { min-height:calc(100dvh - 126px); padding:10px; align-items:stretch; }
+      .book-shell { width:100%; height:auto; min-height:calc(100dvh - 146px); }
+      .book { position:relative; min-height:inherit; }
+      .book::before,.spread::after,.leaf { display:none; }
+      .spread { position:relative; display:block; min-height:inherit; overflow:visible; border-radius:5px; }
+      .page { width:100%; height:auto; min-height:calc(100dvh - 148px); overflow:visible; border:0; border-radius:5px; }
+      .text-page { padding:24px clamp(19px,6vw,30px) 25px; }
+      .page-title { font-size:clamp(25px,7vw,34px); }
+      .page-caption { font-size:13px; }
+      .body-copy { font-size:13px; line-height:1.78; }
+      .reading-controls { margin-top:24px; padding-bottom:12px; }
+      .cover-left { display:none; }
+      .cover-right { min-height:calc(100dvh - 148px); padding:25px; }
+      .cover-right .page-title { font-size:clamp(31px,9vw,45px); }
+      .mobile-cover-image { display:block!important; position:relative!important; width:100%; height:34vh!important; min-height:210px; max-height:310px; object-fit:cover; border:5px solid rgba(255,255,255,.8); }
+      .cover-right .mobile-cover-image { margin-bottom:22px; }
+      .art-page { display:none; }
+      .mobile-spread { display:flex; flex-direction:column; min-height:calc(100dvh - 148px); padding:0; }
+      .mobile-spread .mobile-art { position:relative; display:block; width:100%; height:37vh; min-height:220px; max-height:330px; overflow:hidden; background:#d8e6dc; }
+      .mobile-spread .mobile-art img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+      .mobile-spread .mobile-art .art-caption { font-size:10px; }
+      .mobile-spread .mobile-copy { padding:23px 20px 20px; }
+      .mobile-spread .reading-controls { margin-top:17px; }
+      .source-list { grid-template-columns:1fr; }
+      .bottombar { padding:0 10px; gap:8px; }
+      .progress-track,.hint { display:none; }
+      .page-count { min-width:76px; font-size:10px; }
+      .nav-buttons { gap:5px; }
+      .nav-button { width:42px; height:40px; justify-content:center; padding:0; }
+      .nav-button span:last-child { display:none; }
+      .nav-button.primary span:first-child { display:inline; }
+    }
+    @media (prefers-reduced-motion:reduce) {
+      .leaf { transition-duration:.01ms; }
+      .progress-fill,.toast { transition-duration:.01ms; }
+    }
+  </style>
+</head>
+<body>
+  <main class="app" aria-label="E-book Nét Cọ Thanh Xuân Nơi Địa Đầu">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark">10A1</span>
+        <span class="brand-copy"><strong>E-BOOK NGHỆ THUẬT</strong><small>TRẦN PHÚ · MÓNG CÁI 2 · 2026</small></span>
+      </div>
+      <div class="top-actions">
+        <div class="language-switch" role="group" aria-label="Chọn ngôn ngữ">
+          <button class="language-button" type="button" data-language="vi" aria-pressed="true">🇻🇳 Tiếng Việt</button>
+          <button class="language-button" type="button" data-language="en" aria-pressed="false">🇬🇧 English</button>
+          <button class="language-button" type="button" data-language="zh" aria-pressed="false">🇨🇳 中文</button>
+        </div>
+        <div class="contents-wrap">
+          <button class="contents-button" id="contents-toggle" type="button" aria-expanded="false">Mục lục</button>
+          <nav class="contents-menu" id="contents-menu" aria-label="Mục lục" hidden></nav>
+        </div>
+        <button class="icon-button" id="sound-stop" type="button" aria-label="Dừng giọng đọc" title="Dừng giọng đọc">■</button>
+        <button class="icon-button" id="fullscreen" type="button" aria-label="Toàn màn hình" title="Toàn màn hình">⛶</button>
+      </div>
+    </header>
+
+    <section class="stage" aria-label="Cuốn sách mở đôi">
+      <div class="book-shell">
+        <div class="book">
+          <div class="spread" id="spread"></div>
+          <div class="leaf" id="turning-leaf" aria-hidden="true">
+            <div class="leaf-face front" id="leaf-front"></div>
+            <div class="leaf-face back" id="leaf-back"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="bottombar">
+      <div class="progress-area">
+        <span class="progress-track"><span class="progress-fill" id="progress"></span></span>
+        <span class="page-count" id="page-count">Bìa sách</span>
+      </div>
+      <div class="nav-buttons">
+        <button class="nav-button" id="prev-page" type="button" aria-label="Trang trước" disabled><span>←</span><span>Trang trước</span></button>
+        <button class="nav-button primary" id="next-page" type="button" aria-label="Trang sau"><span>Trang sau</span><span>→</span></button>
+      </div>
+      <span class="hint">Dùng phím ← / → để lật trang</span>
+    </footer>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const languageCopy = {
+      vi: {
+        brandTitle: "E-BOOK NGHỆ THUẬT",
+        brandSubtitle: "TRẦN PHÚ · MÓNG CÁI 2 · 2026",
+        bookLabel: "E-book Nét Cọ Thanh Xuân Nơi Địa Đầu",
+        languageLabel: "Chọn ngôn ngữ",
+        stopSpeech: "Dừng giọng đọc",
+        fullscreen: "Toàn màn hình",
+        previous: "Trang trước",
+        next: "Trang sau",
+        keyboardHint: "Dùng phím ← / → để lật trang",
+        coverLabel: "Ấn phẩm sáng tác · 2026",
+        coverTitle: "Nét Cọ Thanh Xuân Nơi Địa Đầu",
+        coverSubtitle: "Tự hào di sản Quảng Ninh · Tự tin hội nhập toàn cầu",
+        coverAuthor: "Chi đoàn 10A1 – Trường THPT Trần Phú<br>Phường Móng Cái 2, Quảng Ninh",
+        start: "Lật mở hành trình", pair: "Cặp",
+        contents: "Mục lục",
+        read: "🔊 Nghe đọc trang này",
+        stop: "⏹ Dừng",
+        sourceTitle: "Nguồn tư liệu &amp; lời kết",
+        sourceIntro: "Mỗi nét vẽ là một lời tri ân quê hương và một lời hẹn của tuổi trẻ với di sản.",
+        sources: [
+          ["Tư liệu di sản", "Thông tin đối chiếu từ sách, báo và các nguồn văn hóa, du lịch chính thống."],
+          ["Hình ảnh", "Tranh và ảnh do lớp cung cấp; ghi rõ tác giả, nguồn và quyền sử dụng khi bổ sung."],
+          ["Công cụ số", "HTML, CSS, JavaScript, Web Speech API và các công cụ hỗ trợ sáng tạo số."],
+          ["Trách nhiệm", "Học sinh kiểm chứng thông tin, tôn trọng bản quyền và chịu trách nhiệm nội dung."]
+        ],
+        contentsItems: ["Bìa sách", "Tranh bìa · Nét Cọ Thanh Xuân", "Bình Minh Trên Mũi Sa Vĩ & Biển Trà Cổ", "Hồn Xưa Mái Đình Trà Cổ", "Thủy Mặc Kỳ Quan Vịnh Hạ Long", "Cõi Thiêng Yên Tử Trong Mây Sớm", "Khát Vọng Quảng Ninh Vươn Tầm Quốc Tế", "Nguồn tư liệu & lời kết"],
+        imageAlt: "Tác phẩm minh họa của học sinh lớp 10A1"
+      },
+      en: {
+        brandTitle: "ART E-BOOK",
+        brandSubtitle: "TRAN PHU · MONG CAI 2 · 2026",
+        bookLabel: "E-book: Youthful Brushstrokes at the Frontier",
+        languageLabel: "Choose language",
+        stopSpeech: "Stop narration",
+        fullscreen: "Full screen",
+        previous: "Previous page",
+        next: "Next page",
+        keyboardHint: "Use ← / → arrow keys to turn pages",
+        coverLabel: "Student art book · 2026",
+        coverTitle: "Youthful Brushstrokes at the Frontier",
+        coverSubtitle: "Proud of Quang Ninh’s heritage · Confidently connected with the world",
+        coverAuthor: "10A1 Youth Union Group – Tran Phu High School<br>Mong Cai 2 Ward, Quang Ninh",
+        start: "Turn the page to begin", pair: "Spread",
+        contents: "Contents",
+        read: "🔊 Listen to this page",
+        stop: "⏹ Stop",
+        sourceTitle: "Sources &amp; closing",
+        sourceIntro: "Every brushstroke is a tribute to our homeland and a promise from young people to heritage.",
+        sources: [
+          ["Heritage references", "Information checked against books, publications and official cultural and tourism sources."],
+          ["Images", "Artwork and photographs provided by the class; credit creators, sources and usage rights when adding materials."],
+          ["Digital tools", "HTML, CSS, JavaScript, Web Speech API and digital creativity tools."],
+          ["Our responsibility", "Students verify information, respect copyright and take responsibility for the final content."]
+        ],
+        contentsItems: ["Book cover", "Cover artwork · Youthful Brushstrokes", "Dawn at Sa Vi Cape & Tra Co Beach", "The Ancient Soul of Tra Co Communal House", "Watercolor Wonder of Ha Long Bay", "Sacred Yen Tu in the Morning Mist", "Quang Ninh’s Global Ambition", "Sources & closing"],
+        imageAlt: "Artwork by students of class 10A1"
+      },
+      zh: {
+        brandTitle: "艺术电子书",
+        brandSubtitle: "陈富高中 · 芒街二坊 · 2026",
+        bookLabel: "电子书：边陲青春的画笔",
+        languageLabel: "选择语言",
+        stopSpeech: "停止朗读",
+        fullscreen: "全屏",
+        previous: "上一页",
+        next: "下一页",
+        keyboardHint: "使用 ← / → 方向键翻页",
+        coverLabel: "学生创作画册 · 2026",
+        coverTitle: "边陲青春的画笔",
+        coverSubtitle: "为广宁遗产自豪 · 自信走向世界",
+        coverAuthor: "陈富高中 10A1 青年团支部<br>广宁省芒街二坊",
+        start: "翻开书页，开启旅程", pair: "跨页",
+        contents: "目录",
+        read: "🔊 朗读本页",
+        stop: "⏹ 停止",
+        sourceTitle: "资料来源与结语",
+        sourceIntro: "每一道笔触都是对家乡的感谢，也是年轻一代守护文化遗产的约定。",
+        sources: [
+          ["遗产资料", "信息经书籍、出版物及官方文化旅游资料核对。"],
+          ["图片", "作品与照片由班级提供；补充材料时注明作者、来源和使用许可。"],
+          ["数字工具", "HTML、CSS、JavaScript、Web Speech API 及数字创作工具。"],
+          ["我们的责任", "学生核实信息、尊重版权，并对最终内容负责。"]
+        ],
+        contentsItems: ["书籍封面", "封面作品 · 边陲青春的画笔", "沙威角与茶古海滩的黎明", "茶古亭的古韵", "水墨下龙湾奇观", "晨雾中的神圣安子山", "广宁走向世界的愿景", "资料来源与结语"],
+        imageAlt: "广宁陈富高中 10A1 班学生作品"
+      }
+    };
+
+    const artworks = [
+      {
+        image: "assets/images/trang1.jgp.webp",
+        caption: {
+          vi: "Học sinh Trường THPT Trần Phú phác họa bức tranh toàn cảnh Quảng Ninh – từ địa đầu Móng Cái đến kỳ quan Hạ Long.",
+          en: "Students of Tran Phu High School paint a portrait of Quang Ninh, from the frontier of Mong Cai to the wonder of Ha Long Bay.",
+          zh: "陈富高中学生描绘广宁全景——从芒街边陲到下龙湾奇观。"
+        },
+        story: {
+          vi: "Bức tranh mở ra hình ảnh người học sinh cấp 3 trong tà áo trắng tinh khôi đang nâng niu từng nét cọ vẽ nên dáng hình quê hương Quảng Ninh. Phía xa là biểu tượng cụm thông tin cổ động biên giới Sa Vĩ hiên ngang hòa quyện cùng những dãy núi đá vôi trập trùng của Vịnh Hạ Long dưới ánh bình minh ấm áp. Tác phẩm gửi gắm thông điệp: thế hệ trẻ hôm nay đang tiếp nối truyền thống cha ông, dùng tri thức và trái tim nhiệt huyết để tô thắm thêm diện mạo quê hương trong kỷ nguyên hội nhập.",
+          en: "The painting shows a high-school student in a pristine white uniform, carefully brushing the outline of her Quang Ninh home. In the distance, the proud Sa Vi border landmark meets the limestone peaks of Ha Long Bay beneath a warm sunrise. The artwork carries a message: today’s young generation continues the legacy of those before us, using knowledge and passion to enrich our homeland in an age of global connection.",
+          zh: "画中，一位身穿洁白校服的高中生正细心描绘广宁家乡的轮廓。远处，沙威边境地标与下龙湾起伏的石灰岩山峰在温暖晨光中相映。作品寄托着这样的心愿：今天的青年接续先辈传统，以知识和热忱为家乡添彩，让广宁在融入世界的时代焕发新貌。"
+        },
+        title: {
+          vi: "Nét Cọ Thanh Xuân Nơi Địa Đầu",
+          en: "Youthful Brushstrokes at the Frontier",
+          zh: "边陲青春的画笔"
+        }
+      },
+      {
+        image: "assets/images/trang2.jpg",
+        caption: {
+          vi: "Ánh nắng đầu tiên đánh thức vùng biển Trà Cổ trữ tình và Mũi Sa Vĩ – nơi đặt nét bút đầu tiên vẽ nên bản đồ Việt Nam.",
+          en: "The first sunlight awakens poetic Tra Co Beach and Sa Vi Cape, where the first stroke of Vietnam’s map begins.",
+          zh: "第一缕阳光唤醒诗意的茶古海滩与沙威角——仿佛在这里落下描绘越南版图的第一笔。"
+        },
+        story: {
+          vi: "Sử dụng gam màu nước vàng cam ấm áp hòa quyện cùng sắc xanh ngọc của đại dương, bức tranh tái hiện khoảnh khắc bình minh rực rỡ tại phường Móng Cái 2. Những rặng phi lao rì rào ôm lấy bờ cát trắng mịn màng cùng những con thuyền gỗ neo đậu bình yên gợi lên vẻ đẹp vừa thơ mộng, vừa kiêu hãnh của mảnh đất địa đầu Đông Bắc Tổ quốc.",
+          en: "Warm golden-orange watercolor blends with the jade-blue ocean to capture a radiant dawn in Mong Cai 2 Ward. Whispering casuarina trees embrace the soft white shore, while wooden boats rest peacefully along the coast. The scene reveals the frontier’s gentle beauty and quiet pride at Vietnam’s northeastern edge.",
+          zh: "温暖的金橙色水彩与翡翠般的海蓝交融，描绘芒街二坊绚丽的黎明。木麻黄树在风中轻语，环抱着细白沙滩，木船静静停泊。画面展现了越南东北边陲既诗意又自豪的风貌。"
+        },
+        title: {
+          vi: "Bình Minh Trên Mũi Sa Vĩ & Biển Trà Cổ",
+          en: "Dawn at Sa Vi Cape & Tra Co Beach",
+          zh: "沙威角与茶古海滩的黎明"
+        }
+      },
+      {
+        image: "assets/images/trang3.jpg",
+        caption: {
+          vi: "Nét kiến trúc cổ kính hơn 500 năm tuổi của Đình Trà Cổ – cột mốc văn hóa thiêng liêng nơi biên cương.",
+          en: "The time-honored, over-500-year-old architecture of Tra Co Communal House, a sacred cultural landmark on the frontier.",
+          zh: "拥有五百多年历史的茶古亭古建筑，是边疆神圣的文化地标。"
+        },
+        story: {
+          vi: "Bức họa khắc họa vẻ đẹp trầm mặc, uy nghi của ngôi đình cổ nổi tiếng bậc nhất vùng biên viễn Móng Cái. Mái ngói đỏ rêu phong với những đầu đao cong vút vươn lên nền trời xanh cùng khoảng sân gạch rộng mở dưới tán cây cổ thụ không chỉ tôn vinh nghệ thuật chạm khắc truyền thống của dân tộc, mà còn khẳng định sức sống bền bỉ của văn hóa Việt nơi địa đầu sóng gió.",
+          en: "The painting captures the quiet dignity of one of the most celebrated ancient communal houses in the Mong Cai border region. Its moss-covered red tiles and upturned eaves rise against the blue sky; a broad brick courtyard rests beneath old trees. Together, they honor traditional Vietnamese carving and affirm the enduring life of Vietnamese culture at the windswept frontier.",
+          zh: "画作呈现芒街边境地区最著名古亭之一的沉静与庄严。覆着青苔的红瓦与翘起的屋檐映衬蓝天，古树下展开宽阔的砖院。这里不仅彰显越南传统雕刻艺术，也见证着风浪边陲越南文化持久而旺盛的生命力。"
+        },
+        title: {
+          vi: "Hồn Xưa Mái Đình Trà Cổ",
+          en: "The Ancient Soul of Tra Co Communal House",
+          zh: "茶古亭的古韵"
+        }
+      },
+      {
+        image: "assets/images/trang4.jpg",
+        caption: {
+          vi: "Hàng nghìn đảo đá vôi kỳ vĩ soi bóng xuống làn nước ngọc bích – niềm tự hào của Quảng Ninh trên bản đồ thế giới.",
+          en: "Thousands of majestic limestone islands reflect in jade waters—a source of Quang Ninh’s pride around the world.",
+          zh: "千姿百态的石灰岩岛屿倒映在翡翠色海面上，是广宁享誉世界的骄傲。"
+        },
+        story: {
+          vi: "Bằng những mảng màu loang mềm mại của nghệ thuật màu nước, bức tranh tái hiện Vịnh Hạ Long như một bức thủy mặc khổng lồ giữa đất trời. Những hòn đảo đá vôi sừng sững phủ xanh thảm thực vật, điểm xuyết cánh buồm nâu truyền thống lướt nhẹ trên mặt vịnh phẳng lặng gợi lên sự giao hòa tuyệt diệu giữa thiên nhiên hùng vĩ và khát vọng bảo tồn di sản xanh của con người Quảng Ninh.",
+          en: "Soft washes of watercolor reimagine Ha Long Bay as a vast ink painting between earth and sky. Towering limestone islands wear a mantle of green, while a traditional brown sail glides across the still water. The scene brings together monumental nature and the people of Quang Ninh’s determination to protect their living, green heritage.",
+          zh: "柔和流动的水彩将下龙湾描绘成天地间一幅巨大的水墨画。高耸的石灰岩岛屿披着绿意，传统棕色帆船轻轻掠过平静的海面。雄伟自然与广宁人民守护绿色遗产的愿望在此交汇。"
+        },
+        title: {
+          vi: "Thủy Mặc Kỳ Quan Vịnh Hạ Long",
+          en: "Ha Long Bay, a Watercolor Wonder",
+          zh: "水墨下龙湾奇观"
+        }
+      },
+      {
+        image: "assets/images/trang5.jpg",
+        caption: {
+          vi: "Con đường bậc đá uốn lượn qua rừng trúc dẫn lên đỉnh thiêng Yên Tử – cội nguồn tinh thần vùng đất Mỏ.",
+          en: "A winding stone stairway through bamboo forest leads to sacred Yen Tu, the spiritual heart of the mining region.",
+          zh: "石阶蜿蜒穿过竹林，通往神圣的安子山——矿区的精神源泉。"
+        },
+        story: {
+          vi: "Bức tranh đưa người xem lạc bước vào không gian thanh tịnh, huyền ảo của danh thắng Yên Tử khi sương sớm còn vương trên từng ngọn trúc. Lối đi bậc đá cổ kính vươn mình qua biển mây bồng bềnh hướng tới ngôi chùa trên đỉnh núi cao biểu trưng cho ý chí kiên định, lòng hướng thiện và niềm tự hào về truyền thống lịch sử hào hùng của dân tộc.",
+          en: "The artwork invites us into the serene, dreamlike landscape of Yen Tu, where morning mist still clings to each bamboo leaf. An ancient stone path climbs through a drifting sea of clouds toward a temple on the mountaintop—a symbol of perseverance, compassion and pride in the nation’s proud history.",
+          zh: "画作带领观者走进安子山清幽而梦幻的景致，晨雾仍停留在片片竹叶上。古老石阶穿过飘动的云海，通向山顶寺院，象征坚定意志、向善之心，以及对民族辉煌历史的自豪。"
+        },
+        title: {
+          vi: "Cõi Thiêng Yên Tử Trong Mây Sớm",
+          en: "Sacred Yen Tu in the Morning Mist",
+          zh: "晨雾中的神圣安子山"
+        }
+      },
+      {
+        image: "assets/images/trang6.jpg",
+        caption: {
+          vi: "Cầu Bãi Cháy và Bảo tàng Quảng Ninh rực sáng trong nắng chiều – biểu tượng của một Quảng Ninh hiện đại, năng động.",
+          en: "Bai Chay Bridge and Quang Ninh Museum glow in the afternoon sun, symbols of a modern, dynamic province.",
+          zh: "白斋桥与广宁博物馆在夕阳下熠熠生辉，象征着现代而充满活力的广宁。"
+        },
+        story: {
+          vi: "Khép lại hành trình bằng những gam màu tươi sáng và đường nét kiến trúc hiện đại, bức tranh khắc họa diện mạo đổi mới mạnh mẽ của thành phố bên bờ di sản. Hình ảnh cầu Bãi Cháy vươn cao nối liền những bờ vui cùng công trình Bảo tàng Quảng Ninh mang dáng dấp viên ngọc đen huyền bí khẳng định vị thế của một tỉnh năng động, sẵn sàng vươn mình hội nhập cùng bạn bè năm châu.",
+          en: "Bright colors and modern lines close this journey with a portrait of renewal on the shore of heritage. Bai Chay Bridge reaches across the bay, joining its lively shores, while Quang Ninh Museum gleams like a mysterious black jewel. Together, they express a dynamic province ready to connect and thrive among nations.",
+          zh: "明亮的色彩与现代建筑线条为旅程收尾，描绘出遗产海岸城市蓬勃更新的面貌。白斋桥高高伸展，连接海湾两岸；宛如神秘黑珍珠的广宁博物馆闪耀其间，共同展现一个充满活力、准备拥抱世界的省份。"
+        },
+        title: {
+          vi: "Khát Vọng Quảng Ninh Vươn Tầm Quốc Tế",
+          en: "Quang Ninh’s Ambition to Reach the World",
+          zh: "广宁走向世界的愿景"
+        }
+      }
+    ];
+
+    const sourceSpread = {
+      image: "assets/images/trang7.jpg",
+      title: {
+        vi: "Nguồn tư liệu & lời kết",
+        en: "Sources & closing",
+        zh: "资料来源与结语"
+      },
+      caption: {
+        vi: "Cùng kiểm chứng thông tin và trân trọng những giá trị đã làm nên quê hương.",
+        en: "Let us verify what we share and cherish the values that shape our home.",
+        zh: "让我们核实所分享的信息，珍视塑造家乡的文化价值。"
+      },
+      story: {
+        vi: "Hành trình qua từng bức tranh khép lại, nhưng tình yêu và trách nhiệm với di sản vẫn tiếp tục. Chi đoàn 10A1 xin gửi lời cảm ơn tới gia đình, thầy cô và những người đã lưu giữ, chia sẻ câu chuyện Quảng Ninh. Khi sử dụng tư liệu, lớp đối chiếu thông tin với sách, báo và nguồn văn hóa – du lịch chính thống; ưu tiên ảnh tự tạo hoặc được phép sử dụng, ghi rõ tác giả và nguồn. Các công cụ số và AI chỉ hỗ trợ quá trình thực hiện; học sinh kiểm chứng nội dung và chịu trách nhiệm về sản phẩm cuối cùng.",
+        en: "The journey through these paintings ends, but our love and responsibility for heritage continue. Class 10A1 thanks our families, teachers and everyone who preserves and shares Quang Ninh’s stories. We cross-check information with books, publications and official cultural and tourism sources; prioritize original or authorized images; and credit their creators. Digital and AI tools support the process, while students verify the content and remain responsible for the final work.",
+        zh: "画中的旅程暂告一段落，但我们对文化遗产的热爱与责任仍将延续。10A1班感谢家人、老师以及所有保存和分享广宁故事的人。使用资料时，我们通过书籍、出版物及官方文化旅游来源核对信息；优先采用原创或获准使用的图片，并注明作者与出处。数字工具和人工智能仅辅助创作，学生负责核实内容并对最终作品承担责任。"
+      },
+      sources: {
+        vi: [
+          ["Di sản & lịch sử", "Bổ sung tên sách, bài viết, cơ quan văn hóa và đường dẫn đã kiểm chứng."],
+          ["Ảnh & tác phẩm", "Ghi tên tác giả, nguồn ảnh, giấy phép hoặc xác nhận quyền sử dụng."],
+          ["Công cụ sáng tạo", "HTML, CSS, JavaScript, Web Speech API và công cụ số/AI đã sử dụng."],
+          ["Cam kết lớp 10A1", "Kiểm chứng thông tin, tôn trọng bản quyền và chịu trách nhiệm nội dung."]
+        ],
+        en: [
+          ["Heritage & history", "Add verified books, articles, cultural institutions and reference links."],
+          ["Images & artwork", "Credit creators and image sources, and state licenses or permissions."],
+          ["Creative tools", "HTML, CSS, JavaScript, Web Speech API and the digital/AI tools used."],
+          ["Class 10A1 commitment", "Verify information, respect copyright and take responsibility for the content."]
+        ],
+        zh: [
+          ["遗产与历史", "补充经过核实的书籍、文章、文化机构及参考链接。"],
+          ["图片与作品", "注明创作者、图片来源，以及授权或使用许可。"],
+          ["创作工具", "HTML、CSS、JavaScript、Web Speech API 及所用数字/AI 工具。"],
+          ["10A1班承诺", "核实信息、尊重版权，并对内容负责。"]
+        ]
+      }
+    };
+
+    const spread = document.getElementById("spread");
+    const leaf = document.getElementById("turning-leaf");
+    const leafFront = document.getElementById("leaf-front");
+    const leafBack = document.getElementById("leaf-back");
+    const prevButton = document.getElementById("prev-page");
+    const nextButton = document.getElementById("next-page");
+    const pageCount = document.getElementById("page-count");
+    const progress = document.getElementById("progress");
+    const contentsMenu = document.getElementById("contents-menu");
+    const contentsToggle = document.getElementById("contents-toggle");
+    const toast = document.getElementById("toast");
+    const totalStates = artworks.length + 2;
+    let currentState = 0;
+    let currentLanguage = "vi";
+    let isTurning = false;
+    let audioPlayer = null;
+    let toastTimer;
+
+    function isMobile() {
+      return window.matchMedia("(max-width: 760px)").matches;
+    }
+
+    function coverImageMarkup(mobile = false) {
+      const mobileClass = mobile ? " mobile-cover-image" : "";
+      return `<img class="${mobile ? "mobile-cover-image" : ""}" src="assets/images/trang1.jgp.webp" alt="${languageCopy[currentLanguage].imageAlt}" onerror="this.style.display='none'">`;
+    }
+
+    function artLeft(item, index, mobile = false) {
+      const number = String(index + 1).padStart(2,"0");
+      const imageMarkup = item.image
+        ? `<img src="${item.image}" alt="${languageCopy[currentLanguage].imageAlt}: ${item.title[currentLanguage]}" onerror="this.style.display='none'">`
+        : `<div class="fallback-copy"><strong>${item.title[currentLanguage]}</strong><small>10A1 · QUẢNG NINH</small></div>`;
+      const fallback = `<div class="art-fallback"><div class="fallback-copy"><strong>${item.title[currentLanguage]}</strong><small>10A1 · QUẢNG NINH</small></div></div>`;
+      const figure = `<div class="mobile-art ${item.image ? "" : "source-page"}">${fallback}${item.image ? imageMarkup : ""}<div class="art-caption">${item.caption[currentLanguage]}</div></div>`;
+      if (mobile) return figure;
+      return `<article class="page left-page art-page ${item.image ? "" : "source-page"}" data-page="${number}">${item.image ? fallback + imageMarkup : fallback}<div class="art-caption">${item.caption[currentLanguage]}</div><span class="page-number">${number}</span></article>`;
+    }
+
+    function readingControls(stateNumber) {
+      return `
+        <div class="reading-controls">
+          <button class="read-button" type="button" data-read-page="${stateNumber}">${languageCopy[currentLanguage].read}</button>
+          <button class="stop-button" type="button" data-stop-reading>${languageCopy[currentLanguage].stop}</button>
+        </div>`;
+    }
+
+    function sourcesMarkup() {
+      return sourceSpread.sources[currentLanguage].map(([title, detail]) =>
+        `<div class="source-item"><strong>${title}</strong><span>${detail}</span></div>`
+      ).join("");
+    }
+
+    function textRight(item, stateNumber, isSources = false) {
+      const title = isSources ? sourceSpread.title[currentLanguage] : item.title[currentLanguage];
+      const caption = isSources ? sourceSpread.caption[currentLanguage] : item.caption[currentLanguage];
+      const story = isSources ? sourceSpread.story[currentLanguage] : item.story[currentLanguage];
+      const chapter = isSources
+        ? (currentLanguage === "vi" ? "HỒ SƠ TÁC PHẨM" : currentLanguage === "en" ? "PROJECT NOTES" : "作品说明")
+        : `${languageCopy[currentLanguage].pair} ${stateNumber}`;
+      const sources = isSources ? `<div class="source-list">${sourcesMarkup()}</div>` : "";
+      return `
+        <article class="page right-page text-page" data-page="${String(stateNumber + 1).padStart(2,"0")}">
+          <p class="chapter-label">${chapter}</p>
+          <h1 class="page-title">${title}</h1>
+          <p class="caption-label">${currentLanguage === "vi" ? "Chú thích tác phẩm" : currentLanguage === "en" ? "Artwork caption" : "作品说明"}</p>
+          <p class="page-caption">${caption}</p>
+          <div class="body-copy"><p>${story}</p></div>
+          ${sources}
+          ${readingControls(stateNumber + 1)}
+          <span class="page-number">${String(stateNumber + 2).padStart(2,"0")}</span>
+        </article>`;
+    }
+
+    function coverPages(mobile = false) {
+      const copy = languageCopy[currentLanguage];
+      if (mobile) {
+        return `
+          <article class="page cover-right">
+            ${coverImageMarkup(true)}
+            <p class="chapter-label">${copy.coverLabel}</p>
+            <h1 class="page-title">${copy.coverTitle}</h1>
+            <p class="cover-subtitle">${copy.coverSubtitle}</p>
+            <p class="cover-author">${copy.coverAuthor}</p>
+            <p class="cover-note">${copy.start} ↓</p>
+          </article>`;
+      }
+      return `
+        <article class="page left-page art-page cover-left">
+          <div class="art-fallback"><div class="fallback-copy"><strong>${copy.coverTitle}</strong><small>10A1 · QUẢNG NINH</small></div></div>
+          ${coverImageMarkup()}
+        </article>
+        <article class="page right-page cover-right">
+          <p class="chapter-label">${copy.coverLabel}</p>
+          <h1 class="page-title">${copy.coverTitle}</h1>
+          <p class="cover-subtitle">${copy.coverSubtitle}</p>
+          <p class="cover-author">${copy.coverAuthor}</p>
+          <p class="cover-note">${copy.start} ↓</p>
+        </article>`;
+    }
+
+    function renderContentsMenu() {
+      const labels = languageCopy[currentLanguage].contentsItems;
+      contentsToggle.textContent = languageCopy[currentLanguage].contents;
+      contentsMenu.innerHTML = labels.map((label, index) =>
+        `<button type="button" data-jump="${index}"><span>${index === 0 ? "✦" : String(index).padStart(2,"0")}</span>${label}</button>`
+      ).join("");
+      contentsMenu.querySelectorAll("[data-jump]").forEach(button => {
+        button.addEventListener("click", () => {
+          goToState(Number(button.dataset.jump));
+          contentsMenu.hidden = true;
+          contentsToggle.setAttribute("aria-expanded","false");
+        });
+      });
+      contentsMenu.querySelector(`[data-jump="${currentState}"]`)?.setAttribute("aria-current","page");
+    }
+
+    function renderSpread() {
+      const mobile = isMobile();
+      if (currentState === 0) {
+        spread.classList.toggle("is-cover", true);
+        spread.innerHTML = coverPages(mobile);
+        pageCount.textContent = currentLanguage === "en" ? "Book cover" : currentLanguage === "zh" ? "书籍封面" : "Bìa sách";
+      } else {
+        spread.classList.toggle("is-cover", false);
+        const artworkIndex = currentState - 1;
+        const isSources = artworkIndex >= artworks.length;
+        const item = isSources ? sourceSpread : artworks[artworkIndex];
+        if (mobile) {
+          const image = artLeft(item, artworkIndex, true);
+          const content = textRight(item, currentState, isSources);
+          const inner = content.match(/<article class="page right-page text-page"[\s\S]*<\/article>/)?.[0] || content;
+          spread.innerHTML = `<article class="page mobile-spread">${image}<div class="mobile-copy">${inner}</div></article>`;
+        } else {
+          spread.innerHTML = artLeft(item, artworkIndex) + textRight(item, currentState, isSources);
+        }
+        pageCount.textContent = `${languageCopy[currentLanguage].pair} ${currentState} / 7`;
+      }
+      progress.style.width = `${(currentState / (totalStates - 1)) * 100}%`;
+      prevButton.disabled = currentState === 0;
+      nextButton.disabled = currentState === totalStates - 1;
+      renderContentsMenu();
+      bindReadingButtons();
+    }
+
+    function bindReadingButtons() {
+      spread.querySelectorAll("[data-read-page]").forEach(button => {
+        button.addEventListener("click", () => readSpread(Number(button.dataset.readPage), button));
+      });
+      spread.querySelectorAll("[data-stop-reading]").forEach(button => {
+        button.addEventListener("click", stopReading);
+      });
+    }
+
+    function getReadingText(state) {
+      if (state === 0) {
+        const copy = languageCopy[currentLanguage];
+        return `${copy.coverTitle}. ${copy.coverSubtitle}. ${copy.coverAuthor.replace("<br>"," ")}`;
+      }
+      const artworkIndex = state - 1;
+      if (artworkIndex >= artworks.length) {
+        const copy = languageCopy[currentLanguage];
+        return `${sourceSpread.title[currentLanguage]}. ${sourceSpread.caption[currentLanguage]}. ${sourceSpread.story[currentLanguage]}. ${sourceSpread.sources[currentLanguage].map(item => item.join(". ")).join(". ")}`;
+      }
+      const item = artworks[artworkIndex];
+      return `${item.title[currentLanguage]}. ${item.caption[currentLanguage]}. ${item.story[currentLanguage]}`;
+    }
+
+    function stopReading() {
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      if (audioPlayer) {
+        audioPlayer.pause();
+        audioPlayer.currentTime = 0;
+      }
+      document.querySelectorAll(".read-button").forEach(button => button.classList.remove("is-speaking"));
+    }
+
+    function readSpread(state, button) {
+      stopReading();
+      const languageCodes = { vi: "vi-VN", en: "en-US", zh: "zh-CN" };
+      const audioLanguage = currentLanguage;
+      const audioPage = state + 1;
+      const extensions = ["mp3","wav"];
+      let extensionIndex = 0;
+
+      const tryLocalAudio = () => {
+        if (extensionIndex >= extensions.length) {
+          if (!("speechSynthesis" in window)) {
+            showToast(currentLanguage === "en" ? "Speech is not supported in this browser." : currentLanguage === "zh" ? "此浏览器不支持语音朗读。" : "Trình duyệt không hỗ trợ giọng đọc.");
+            return;
+          }
+          const utterance = new SpeechSynthesisUtterance(getReadingText(state));
+          utterance.lang = languageCodes[currentLanguage];
+          utterance.rate = currentLanguage === "vi" ? .92 : .88;
+          const voice = window.speechSynthesis.getVoices().find(item => item.lang?.toLowerCase().startsWith(currentLanguage));
+          if (voice) utterance.voice = voice;
+          utterance.onstart = () => button.classList.add("is-speaking");
+          utterance.onend = () => button.classList.remove("is-speaking");
+          utterance.onerror = () => {
+            button.classList.remove("is-speaking");
+            showToast(currentLanguage === "en" ? "Could not start speech. Please try again." : currentLanguage === "zh" ? "无法开始朗读，请重试。" : "Không thể bắt đầu đọc, vui lòng thử lại.");
+          };
+          window.speechSynthesis.speak(utterance);
+          return;
+        }
+        const extension = extensions[extensionIndex++];
+        audioPlayer = new Audio(`assets/audio/trang${audioPage}-${audioLanguage}.${extension}`);
+        audioPlayer.oncanplay = () => {
+          button.classList.add("is-speaking");
+          audioPlayer.play().catch(tryLocalAudio);
+        };
+        audioPlayer.onended = () => button.classList.remove("is-speaking");
+        audioPlayer.onerror = tryLocalAudio;
+        audioPlayer.load();
+      };
+      tryLocalAudio();
+    }
+
+    function goNext() {
+      if (isTurning || currentState >= totalStates - 1) return;
+      stopReading();
+      if (isMobile()) {
+        currentState += 1;
+        renderSpread();
+        return;
+      }
+      isTurning = true;
+      leafFront.innerHTML = spread.querySelector(".right-page")?.outerHTML || "";
+      leafBack.innerHTML = spread.querySelector(".left-page")?.outerHTML || "";
+      leaf.className = "leaf";
+      leaf.offsetWidth;
+      leaf.classList.add("turning-next");
+      window.setTimeout(() => {
+        currentState += 1;
+        renderSpread();
+        leaf.className = "leaf";
+        isTurning = false;
+      },790);
+    }
+
+    function goPrev() {
+      if (isTurning || currentState <= 0) return;
+      stopReading();
+      if (isMobile()) {
+        currentState -= 1;
+        renderSpread();
+        return;
+      }
+      isTurning = true;
+      leafFront.innerHTML = spread.querySelector(".right-page")?.outerHTML || "";
+      leafBack.innerHTML = spread.querySelector(".left-page")?.outerHTML || "";
+      leaf.className = "leaf turning-prev";
+      leaf.offsetWidth;
+      window.setTimeout(() => {
+        currentState -= 1;
+        renderSpread();
+        leaf.className = "leaf";
+        isTurning = false;
+      },790);
+    }
+
+    function goToState(state) {
+      if (!Number.isInteger(state) || state < 0 || state >= totalStates) return;
+      stopReading();
+      currentState = state;
+      renderSpread();
+      showToast(`${languageCopy[currentLanguage].pair} ${Math.max(state,1)} / 7`);
+    }
+
+    function setLanguage(language) {
+      if (!languageCopy[language]) return;
+      stopReading();
+      currentLanguage = language;
+      document.documentElement.lang = language === "zh" ? "zh-CN" : language;
+      document.title = `${languageCopy[language].coverTitle} | E-book 10A1`;
+      document.querySelector(".app").setAttribute("aria-label",languageCopy[language].bookLabel);
+      document.querySelector(".brand-copy strong").textContent = languageCopy[language].brandTitle;
+      document.querySelector(".brand-copy small").textContent = languageCopy[language].brandSubtitle;
+      document.querySelector(".language-switch").setAttribute("aria-label",languageCopy[language].languageLabel);
+      document.getElementById("sound-stop").setAttribute("aria-label",languageCopy[language].stopSpeech);
+      document.getElementById("sound-stop").title = languageCopy[language].stopSpeech;
+      document.getElementById("fullscreen").setAttribute("aria-label",languageCopy[language].fullscreen);
+      document.getElementById("fullscreen").title = languageCopy[language].fullscreen;
+      document.getElementById("prev-page").setAttribute("aria-label",languageCopy[language].previous);
+      document.querySelector("#prev-page span:last-child").textContent = languageCopy[language].previous;
+      document.getElementById("next-page").setAttribute("aria-label",languageCopy[language].next);
+      document.querySelector("#next-page span:first-child").textContent = languageCopy[language].next;
+      document.querySelector(".hint").textContent = languageCopy[language].keyboardHint;
+      document.querySelector(".stage").setAttribute("aria-label",languageCopy[language].bookLabel);
+      document.querySelectorAll(".language-button").forEach(button => {
+        button.setAttribute("aria-pressed",String(button.dataset.language === language));
+      });
+      renderSpread();
+    }
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"),2300);
+    }
+
+    prevButton.addEventListener("click",goPrev);
+    nextButton.addEventListener("click",goNext);
+    document.querySelectorAll(".language-button").forEach(button => {
+      button.addEventListener("click",() => setLanguage(button.dataset.language));
+    });
+    contentsToggle.addEventListener("click",() => {
+      contentsMenu.hidden = !contentsMenu.hidden;
+      contentsToggle.setAttribute("aria-expanded",String(!contentsMenu.hidden));
+    });
+    document.addEventListener("click",event => {
+      if (!event.target.closest(".contents-wrap")) {
+        contentsMenu.hidden = true;
+        contentsToggle.setAttribute("aria-expanded","false");
+      }
+    });
+    document.getElementById("sound-stop").addEventListener("click",stopReading);
+    document.getElementById("fullscreen").addEventListener("click",async() => {
+      try {
+        if (!document.fullscreenElement) await document.documentElement.requestFullscreen();
+        else await document.exitFullscreen();
+      } catch (_) {
+        showToast(currentLanguage === "en" ? "Fullscreen is not available." : currentLanguage === "zh" ? "无法进入全屏模式。" : "Trình duyệt không cho phép mở toàn màn hình.");
+      }
+    });
+    document.addEventListener("keydown",event => {
+      if (event.key === "ArrowRight") goNext();
+      if (event.key === "ArrowLeft") goPrev();
+      if (event.key === "Escape") {
+        stopReading();
+        contentsMenu.hidden = true;
+        contentsToggle.setAttribute("aria-expanded","false");
+      }
+    });
+    window.addEventListener("message",event => {
+      if (event.data?.type === "ebook-language") setLanguage(event.data.language);
+    });
+    window.addEventListener("resize",renderSpread);
+    renderSpread();
+  </script>
+</body>
+</html>
