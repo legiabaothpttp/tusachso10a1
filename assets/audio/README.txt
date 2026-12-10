@@ -25,3 +25,4 @@ Dat ten file am thanh theo tung trang va ngon ngu:
 Co the dung .mp3 hoac .wav.
 Neu file ton tai, nut doc se phat file am thanh.
 Neu chua co file, website se tu dong dung Web Speech API cua trinh duyet.
+

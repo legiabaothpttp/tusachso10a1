@@ -309,6 +309,7 @@ function updateResources() {
 }
 
 function setLanguage(language) {
+  if (!document.querySelector("#language-select")) return;
   const dictionary = translations[language] || translations.vi;
   document.documentElement.lang = language === "zh" ? "zh-CN" : language;
   document.title = dictionary.pageTitle;
@@ -405,6 +406,13 @@ document.querySelectorAll(".gallery-card, .image-open").forEach((button) => {
   });
 });
 
+document.querySelectorAll(".destination-photo img").forEach((image) => {
+  image.addEventListener("error", () => {
+    image.hidden = true;
+    image.closest(".destination-photo")?.classList.add("is-empty");
+  });
+});
+
 const lightbox = document.querySelector("#lightbox");
 document.querySelector(".lightbox-close")?.addEventListener("click", () => lightbox?.close());
 lightbox?.addEventListener("click", (event) => {
@@ -422,35 +430,40 @@ document.querySelector("#ebook-zoom")?.addEventListener("click", () => {
 
 const menuToggle = document.querySelector(".menu-toggle");
 const primaryNav = document.querySelector("#primary-nav");
-menuToggle.addEventListener("click", () => {
-  const expanded = menuToggle.getAttribute("aria-expanded") === "true";
-  menuToggle.setAttribute("aria-expanded", String(!expanded));
-  primaryNav.classList.toggle("is-open", !expanded);
-});
-primaryNav.querySelectorAll("a").forEach((link) => {
-  link.addEventListener("click", () => {
-    primaryNav.classList.remove("is-open");
-    menuToggle.setAttribute("aria-expanded", "false");
+if (menuToggle && primaryNav) {
+  menuToggle.addEventListener("click", () => {
+    const expanded = menuToggle.getAttribute("aria-expanded") === "true";
+    menuToggle.setAttribute("aria-expanded", String(!expanded));
+    primaryNav.classList.toggle("is-open", !expanded);
   });
-});
+  primaryNav.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => {
+      primaryNav.classList.remove("is-open");
+      menuToggle.setAttribute("aria-expanded", "false");
+    });
+  });
+}
 
 document.querySelectorAll("video").forEach((video) => {
   video.addEventListener("error", () => {
-    showToast("Chưa có video mẫu. Thêm tệp vào assets/videos/ và mở dòng <source> trong index.html.");
+    const filename = video.dataset.videoFilename;
+    showToast(filename
+      ? `Chưa có video ${filename}. Thêm tệp vào assets/videos/${filename}.`
+      : "Chưa có video mẫu. Thêm tệp vào assets/videos/ và mở dòng <source> trong index.html.");
   });
 });
 document.querySelectorAll("audio").forEach((audio) => {
   audio.addEventListener("error", () => {
-    showToast("Chưa có podcast mẫu. Thêm tệp vào assets/media/ và mở dòng <source> trong index.html.");
+    showToast("Chưa có tệp nhạc. Thêm đúng tên tệp vào thư mục assets/audio/ rồi tải lại trang.");
   });
 });
 
 document.addEventListener("keydown", (event) => {
-  if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+  if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k" && searchInput) {
     event.preventDefault();
     searchInput.focus();
   }
-  if (event.key === "Escape" && primaryNav.classList.contains("is-open")) {
+  if (event.key === "Escape" && primaryNav?.classList.contains("is-open")) {
     primaryNav.classList.remove("is-open");
     menuToggle.setAttribute("aria-expanded", "false");
   }
