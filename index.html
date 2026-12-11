@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
+<body class="has-music-player">
   <a class="skip-link" href="#main" data-i18n="skip">Đi đến nội dung chính</a>
   <header class="site-header">
     <a class="brand" href="#home" aria-label="Tủ sách số 10A1" data-i18n-attribute="aria-label:brandAria">
@@ -245,6 +245,27 @@
     <a class="brand footer-brand" href="#home"><span class="brand-mark">10<span>A1</span></span><span class="brand-copy"><strong data-i18n="brandTitle">TỦ SÁCH SỐ</strong><small data-i18n="brandSub">TRẦN PHÚ · QUẢNG NINH</small></span></a>
     <p data-i18n="footerCopyright">© 2026 · LỚP 10A1 · TRƯỜNG THPT TRẦN PHÚ</p>
   </footer>
+  <aside class="music-player is-collapsed" aria-label="Nhạc nền" data-i18n-attribute="aria-label:musicPlayerLabel">
+    <audio id="background-audio" preload="none"></audio>
+    <span class="music-player-icon" aria-hidden="true">♫</span>
+    <div class="music-player-info">
+      <strong data-i18n="musicPlayerLabel">Nhạc nền</strong>
+      <span id="music-player-track" aria-live="polite">Bèo dạt mây trôi</span>
+    </div>
+    <label class="sr-only" for="music-track-select" data-i18n="musicTrackLabel">Chọn bài nhạc</label>
+    <select id="music-track-select" aria-label="Chọn bài nhạc" data-i18n-attribute="aria-label:musicTrackLabel">
+      <option value="0">Bèo dạt mây trôi</option>
+      <option value="1">Making my way</option>
+      <option value="2">Supercar</option>
+    </select>
+    <div class="music-player-controls">
+      <button id="music-prev" type="button" aria-label="Bài trước" data-i18n-attribute="aria-label:musicPrevious">‹</button>
+      <button id="music-toggle" type="button" aria-label="Phát nhạc nền" aria-pressed="false" data-i18n-attribute="aria-label:musicPlay">▶</button>
+      <button id="music-next" type="button" aria-label="Bài tiếp theo" data-i18n-attribute="aria-label:musicNext">›</button>
+    </div>
+    <span id="music-player-status" class="music-player-status" aria-live="polite" data-i18n="musicPlayerReady">Chọn phát để nghe</span>
+    <button id="music-collapse" class="music-player-collapse" type="button" aria-expanded="false" aria-label="Mở trình phát nhạc" data-i18n-attribute="aria-label:musicExpand">›</button>
+  </aside>
   <dialog class="lightbox" id="lightbox"><button class="lightbox-close" type="button" aria-label="Đóng" data-i18n-attribute="aria-label:lightboxClose">×</button><img id="lightbox-image" src="" alt=""><p id="lightbox-caption"></p></dialog>
   <script src="js/main.js"></script>
 </body>
