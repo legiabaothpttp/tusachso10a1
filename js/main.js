@@ -85,7 +85,7 @@ const translations = {
     musicExpand: "Mở trình phát nhạc", musicCollapse: "Thu gọn trình phát nhạc",
     musicPlayerPlaying: "Đang phát", musicPlayerPaused: "Đã tạm dừng",
     musicPlayerVideoPaused: "Đã dừng nhạc nền khi phát video",
-    musicPlayerMissing: "Không tải được bài nhạc. Hãy kiểm tra tệp trong assets/audio/."
+    musicPlayerMissing: "Không tải được bài nhạc. Hãy kiểm tra tệp trong thư mục audio/."
   },
   en: {
     skip: "Skip to main content", navHeritage: "Heritage", navLearning: "Learning", navEbook: "E-book",
@@ -173,7 +173,7 @@ const translations = {
     musicExpand: "Expand music player", musicCollapse: "Collapse music player",
     musicPlayerPlaying: "Playing", musicPlayerPaused: "Paused",
     musicPlayerVideoPaused: "Background music paused while video plays",
-    musicPlayerMissing: "Could not load this track. Check the file in assets/audio/."
+    musicPlayerMissing: "Could not load this track. Check the file in audio/."
   },
   zh: {
     skip: "跳转到主要内容", navHeritage: "文化遗产", navLearning: "学习资源", navEbook: "电子书",
@@ -261,7 +261,7 @@ const translations = {
     musicExpand: "展开音乐播放器", musicCollapse: "收起音乐播放器",
     musicPlayerPlaying: "正在播放", musicPlayerPaused: "已暂停",
     musicPlayerVideoPaused: "视频播放时已暂停背景音乐",
-    musicPlayerMissing: "无法加载此曲目，请检查 assets/audio/ 中的文件。"
+    musicPlayerMissing: "无法加载此曲目，请检查 audio/ 中的文件。"
   }
 };
 
@@ -473,9 +473,9 @@ const musicToggle = document.querySelector("#music-toggle");
 const musicPlayer = document.querySelector(".music-player");
 const musicCollapse = document.querySelector("#music-collapse");
 const musicTracks = [
-  { title: "Bèo dạt mây trôi", src: "assets/audio/beo-dat-may-troi.mp3" },
-  { title: "Making my way", src: "assets/audio/making-my-way.mp3" },
-  { title: "Supercar", src: "assets/audio/supercar.mp3" }
+  { title: "Bèo dạt mây trôi", src: "audio/beo-dat-may-troi.mp3" },
+  { title: "Making my way", src: "audio/making-my-way.mp3" },
+  { title: "Supercar", src: "audio/supercar.flac" }
 ];
 let currentMusicTrack = 0;
 
@@ -523,7 +523,7 @@ if (backgroundAudio && musicTrackSelect && musicTrackLabel && musicToggle) {
     document.body.classList.toggle("music-player-expanded", expanded);
   });
   musicTrackSelect.addEventListener("change", () => {
-    selectMusicTrack(Number(musicTrackSelect.value), !backgroundAudio.paused);
+    selectMusicTrack(Number(musicTrackSelect.value), false);
   });
   document.querySelector("#music-prev")?.addEventListener("click", () => {
     selectMusicTrack(currentMusicTrack - 1, !backgroundAudio.paused);
@@ -568,7 +568,7 @@ document.querySelectorAll("video").forEach((video) => {
 document.querySelectorAll("audio").forEach((audio) => {
   if (audio === backgroundAudio) return;
   audio.addEventListener("error", () => {
-    showToast("Chưa có tệp nhạc. Thêm đúng tên tệp vào thư mục assets/audio/ rồi tải lại trang.");
+    showToast("Chưa có tệp nhạc. Thêm đúng tên tệp vào thư mục audio/ rồi tải lại trang.");
   });
 });
 
