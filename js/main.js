@@ -78,7 +78,14 @@ const translations = {
     toolsTitle: "Công cụ số / AI",
     toolsText: "Nội dung do AI gợi ý được học sinh đối chiếu, kiểm chứng và chịu trách nhiệm.",
     footerCopyright: "© 2026 · LỚP 10A1 · TRƯỜNG THPT TRẦN PHÚ",
-    lightboxClose: "Đóng"
+    lightboxClose: "Đóng",
+    musicPlayerLabel: "Nhạc nền", musicTrackLabel: "Chọn bài nhạc",
+    musicPrevious: "Bài trước", musicPlay: "Phát nhạc nền", musicPause: "Tạm dừng nhạc nền",
+    musicNext: "Bài tiếp theo", musicPlayerReady: "Chọn phát để nghe",
+    musicExpand: "Mở trình phát nhạc", musicCollapse: "Thu gọn trình phát nhạc",
+    musicPlayerPlaying: "Đang phát", musicPlayerPaused: "Đã tạm dừng",
+    musicPlayerVideoPaused: "Đã dừng nhạc nền khi phát video",
+    musicPlayerMissing: "Không tải được bài nhạc. Hãy kiểm tra tệp trong assets/audio/."
   },
   en: {
     skip: "Skip to main content", navHeritage: "Heritage", navLearning: "Learning", navEbook: "E-book",
@@ -159,7 +166,14 @@ const translations = {
     toolsTitle: "Digital tools / AI",
     toolsText: "Students review, verify and take responsibility for AI-assisted content.",
     footerCopyright: "© 2026 · CLASS 10A1 · TRAN PHU HIGH SCHOOL",
-    lightboxClose: "Close"
+    lightboxClose: "Close",
+    musicPlayerLabel: "Background music", musicTrackLabel: "Choose a track",
+    musicPrevious: "Previous track", musicPlay: "Play background music", musicPause: "Pause background music",
+    musicNext: "Next track", musicPlayerReady: "Press play to listen",
+    musicExpand: "Expand music player", musicCollapse: "Collapse music player",
+    musicPlayerPlaying: "Playing", musicPlayerPaused: "Paused",
+    musicPlayerVideoPaused: "Background music paused while video plays",
+    musicPlayerMissing: "Could not load this track. Check the file in assets/audio/."
   },
   zh: {
     skip: "跳转到主要内容", navHeritage: "文化遗产", navLearning: "学习资源", navEbook: "电子书",
@@ -240,7 +254,14 @@ const translations = {
     toolsTitle: "数字工具 / 人工智能",
     toolsText: "学生对 AI 辅助内容进行核对、验证，并承担责任。",
     footerCopyright: "© 2026 · 10A1 班 · 陈富高中",
-    lightboxClose: "关闭"
+    lightboxClose: "关闭",
+    musicPlayerLabel: "背景音乐", musicTrackLabel: "选择曲目",
+    musicPrevious: "上一首", musicPlay: "播放背景音乐", musicPause: "暂停背景音乐",
+    musicNext: "下一首", musicPlayerReady: "点击播放收听",
+    musicExpand: "展开音乐播放器", musicCollapse: "收起音乐播放器",
+    musicPlayerPlaying: "正在播放", musicPlayerPaused: "已暂停",
+    musicPlayerVideoPaused: "视频播放时已暂停背景音乐",
+    musicPlayerMissing: "无法加载此曲目，请检查 assets/audio/ 中的文件。"
   }
 };
 
@@ -444,15 +465,108 @@ if (menuToggle && primaryNav) {
   });
 }
 
+const backgroundAudio = document.querySelector("#background-audio");
+const musicTrackSelect = document.querySelector("#music-track-select");
+const musicTrackLabel = document.querySelector("#music-player-track");
+const musicPlayerStatus = document.querySelector("#music-player-status");
+const musicToggle = document.querySelector("#music-toggle");
+const musicPlayer = document.querySelector(".music-player");
+const musicCollapse = document.querySelector("#music-collapse");
+const musicTracks = [
+  { title: "Bèo dạt mây trôi", src: "assets/audio/beo-dat-may-troi.mp3" },
+  { title: "Making my way", src: "assets/audio/making-my-way.mp3" },
+  { title: "Supercar", src: "assets/audio/supercar.mp3" }
+];
+let currentMusicTrack = 0;
+
+function playerText(key) {
+  const language = document.documentElement.lang.startsWith("zh") ? "zh" : document.documentElement.lang;
+  return translations[language]?.[key] || translations.vi[key];
+}
+
+function updateMusicButton(isPlaying) {
+  if (!musicToggle) return;
+  musicToggle.textContent = isPlaying ? "Ⅱ" : "▶";
+  musicToggle.setAttribute("aria-label", playerText(isPlaying ? "musicPause" : "musicPlay"));
+  musicToggle.setAttribute("aria-pressed", String(isPlaying));
+}
+
+function selectMusicTrack(index, autoplay) {
+  if (!backgroundAudio || !musicTrackSelect || !musicTrackLabel) return;
+  currentMusicTrack = (index + musicTracks.length) % musicTracks.length;
+  const track = musicTracks[currentMusicTrack];
+  musicTrackSelect.value = String(currentMusicTrack);
+  musicTrackLabel.textContent = track.title;
+  backgroundAudio.pause();
+  backgroundAudio.src = track.src;
+  backgroundAudio.load();
+  updateMusicButton(false);
+  if (musicPlayerStatus) musicPlayerStatus.textContent = playerText(autoplay ? "musicPlayerPlaying" : "musicPlayerReady");
+  if (autoplay) {
+    backgroundAudio.play().catch(() => {
+      if (!backgroundAudio.error && musicPlayerStatus) {
+        musicPlayerStatus.textContent = playerText("musicPlayerMissing");
+        showToast(playerText("musicPlayerMissing"));
+      }
+    });
+  }
+}
+
+if (backgroundAudio && musicTrackSelect && musicTrackLabel && musicToggle) {
+  backgroundAudio.src = musicTracks[0].src;
+  musicCollapse?.addEventListener("click", () => {
+    const expanded = musicCollapse.getAttribute("aria-expanded") !== "true";
+    musicCollapse.setAttribute("aria-expanded", String(expanded));
+    musicCollapse.setAttribute("aria-label", playerText(expanded ? "musicCollapse" : "musicExpand"));
+    musicCollapse.textContent = expanded ? "‹" : "›";
+    musicPlayer?.classList.toggle("is-collapsed", !expanded);
+    document.body.classList.toggle("music-player-expanded", expanded);
+  });
+  musicTrackSelect.addEventListener("change", () => {
+    selectMusicTrack(Number(musicTrackSelect.value), !backgroundAudio.paused);
+  });
+  document.querySelector("#music-prev")?.addEventListener("click", () => {
+    selectMusicTrack(currentMusicTrack - 1, !backgroundAudio.paused);
+  });
+  document.querySelector("#music-next")?.addEventListener("click", () => {
+    selectMusicTrack(currentMusicTrack + 1, !backgroundAudio.paused);
+  });
+  musicToggle.addEventListener("click", () => {
+    if (backgroundAudio.paused) {
+      backgroundAudio.play().catch(() => {
+        if (!backgroundAudio.error && musicPlayerStatus) {
+          musicPlayerStatus.textContent = playerText("musicPlayerMissing");
+          showToast(playerText("musicPlayerMissing"));
+        }
+      });
+    } else {
+      backgroundAudio.pause();
+    }
+  });
+  backgroundAudio.addEventListener("play", () => {
+    updateMusicButton(true);
+    if (musicPlayerStatus) musicPlayerStatus.textContent = playerText("musicPlayerPlaying");
+  });
+  backgroundAudio.addEventListener("pause", () => updateMusicButton(false));
+  backgroundAudio.addEventListener("ended", () => selectMusicTrack(currentMusicTrack + 1, true));
+  backgroundAudio.addEventListener("error", () => {
+    if (musicPlayerStatus) musicPlayerStatus.textContent = playerText("musicPlayerMissing");
+    showToast(playerText("musicPlayerMissing"));
+  });
+}
+
 document.querySelectorAll("video").forEach((video) => {
+  video.addEventListener("play", () => {
+    if (!backgroundAudio) return;
+    backgroundAudio.pause();
+    if (musicPlayerStatus) musicPlayerStatus.textContent = playerText("musicPlayerVideoPaused");
+  });
   video.addEventListener("error", () => {
-    const filename = video.dataset.videoFilename;
-    showToast(filename
-      ? `Chưa có video ${filename}. Thêm tệp vào assets/videos/${filename}.`
-      : "Chưa có video mẫu. Thêm tệp vào assets/videos/ và mở dòng <source> trong index.html.");
+    showToast("Không tải được video. Hãy kiểm tra liên kết video hoặc kết nối mạng.");
   });
 });
 document.querySelectorAll("audio").forEach((audio) => {
+  if (audio === backgroundAudio) return;
   audio.addEventListener("error", () => {
     showToast("Chưa có tệp nhạc. Thêm đúng tên tệp vào thư mục assets/audio/ rồi tải lại trang.");
   });
