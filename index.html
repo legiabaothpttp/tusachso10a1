@@ -38,6 +38,12 @@
     </nav>
   </header>
 
+  <aside class="orientation-prompt" aria-label="Chế độ xem điện thoại">
+    <p>Để xem rộng hơn, hãy xoay điện thoại ngang.</p>
+    <button class="orientation-lock" type="button">↻ Xem ngang</button>
+    <span class="orientation-result" aria-live="polite"></span>
+  </aside>
+
   <main id="main">
     <section class="hero" id="home">
       <div class="hero-text">
@@ -267,6 +273,7 @@
     <button id="music-collapse" class="music-player-collapse" type="button" aria-expanded="false" aria-label="Mở trình phát nhạc" data-i18n-attribute="aria-label:musicExpand">›</button>
   </aside>
   <dialog class="lightbox" id="lightbox"><button class="lightbox-close" type="button" aria-label="Đóng" data-i18n-attribute="aria-label:lightboxClose">×</button><img id="lightbox-image" src="" alt=""><p id="lightbox-caption"></p></dialog>
+  <script src="js/mobile-orientation.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>

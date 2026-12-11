@@ -562,6 +562,17 @@ document.querySelectorAll("video").forEach((video) => {
     if (musicPlayerStatus) musicPlayerStatus.textContent = playerText("musicPlayerVideoPaused");
   });
   video.addEventListener("error", () => {
+    const card = video.closest(".music-video-card");
+    const src = video.currentSrc || video.querySelector("source")?.src || video.src;
+    if (card && src && !card.querySelector(".video-fallback-link")) {
+      const link = document.createElement("a");
+      link.className = "video-fallback-link";
+      link.href = src;
+      link.target = "_blank";
+      link.rel = "noopener";
+      link.textContent = "Không phát được? Mở hoặc tải video trực tiếp.";
+      video.insertAdjacentElement("afterend", link);
+    }
     showToast("Không tải được video. Hãy kiểm tra liên kết video hoặc kết nối mạng.");
   });
 });
