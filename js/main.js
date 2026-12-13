@@ -85,6 +85,7 @@ const translations = {
     musicExpand: "Mở trình phát nhạc", musicCollapse: "Thu gọn trình phát nhạc",
     musicPlayerPlaying: "Đang phát", musicPlayerPaused: "Đã tạm dừng",
     musicPlayerVideoPaused: "Đã dừng nhạc nền khi phát video",
+    musicPlayerAutoplayBlocked: "Trình duyệt chặn tự phát. Nhấn ▶ để nghe nhạc.",
     musicPlayerMissing: "Không tải được bài nhạc. Hãy kiểm tra tệp trong thư mục audio/."
   },
   en: {
@@ -173,6 +174,7 @@ const translations = {
     musicExpand: "Expand music player", musicCollapse: "Collapse music player",
     musicPlayerPlaying: "Playing", musicPlayerPaused: "Paused",
     musicPlayerVideoPaused: "Background music paused while video plays",
+    musicPlayerAutoplayBlocked: "Autoplay is blocked. Press ▶ to listen.",
     musicPlayerMissing: "Could not load this track. Check the file in audio/."
   },
   zh: {
@@ -261,6 +263,7 @@ const translations = {
     musicExpand: "展开音乐播放器", musicCollapse: "收起音乐播放器",
     musicPlayerPlaying: "正在播放", musicPlayerPaused: "已暂停",
     musicPlayerVideoPaused: "视频播放时已暂停背景音乐",
+    musicPlayerAutoplayBlocked: "浏览器已阻止自动播放，请点击 ▶ 收听。",
     musicPlayerMissing: "无法加载此曲目，请检查 audio/ 中的文件。"
   }
 };
@@ -500,6 +503,21 @@ function updateMusicButton(isPlaying) {
   musicToggle.setAttribute("aria-pressed", String(isPlaying));
 }
 
+function playBackgroundMusic() {
+  backgroundAudio.play().catch((error) => {
+    if (error.name === "NotAllowedError") {
+      const message = playerText("musicPlayerAutoplayBlocked");
+      if (musicPlayerStatus) musicPlayerStatus.textContent = message;
+      showToast(message);
+      return;
+    }
+    if (!backgroundAudio.error && musicPlayerStatus) {
+      musicPlayerStatus.textContent = playerText("musicPlayerMissing");
+      showToast(playerText("musicPlayerMissing"));
+    }
+  });
+}
+
 function selectMusicTrack(index, autoplay) {
   if (!backgroundAudio || !musicTrackSelect || !musicTrackLabel) return;
   currentMusicTrack = (index + musicTracks.length) % musicTracks.length;
@@ -511,14 +529,7 @@ function selectMusicTrack(index, autoplay) {
   backgroundAudio.load();
   updateMusicButton(false);
   if (musicPlayerStatus) musicPlayerStatus.textContent = playerText(autoplay ? "musicPlayerPlaying" : "musicPlayerReady");
-  if (autoplay) {
-    backgroundAudio.play().catch(() => {
-      if (!backgroundAudio.error && musicPlayerStatus) {
-        musicPlayerStatus.textContent = playerText("musicPlayerMissing");
-        showToast(playerText("musicPlayerMissing"));
-      }
-    });
-  }
+  if (autoplay) playBackgroundMusic();
 }
 
 if (backgroundAudio && musicTrackSelect && musicTrackLabel && musicToggle) {
@@ -542,12 +553,7 @@ if (backgroundAudio && musicTrackSelect && musicTrackLabel && musicToggle) {
   });
   musicToggle.addEventListener("click", () => {
     if (backgroundAudio.paused) {
-      backgroundAudio.play().catch(() => {
-        if (!backgroundAudio.error && musicPlayerStatus) {
-          musicPlayerStatus.textContent = playerText("musicPlayerMissing");
-          showToast(playerText("musicPlayerMissing"));
-        }
-      });
+      playBackgroundMusic();
     } else {
       backgroundAudio.pause();
     }
@@ -562,6 +568,7 @@ if (backgroundAudio && musicTrackSelect && musicTrackLabel && musicToggle) {
     if (musicPlayerStatus) musicPlayerStatus.textContent = playerText("musicPlayerMissing");
     showToast(playerText("musicPlayerMissing"));
   });
+  playBackgroundMusic();
 }
 
 document.querySelectorAll("video").forEach((video) => {
