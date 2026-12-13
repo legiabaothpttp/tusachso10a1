@@ -81,6 +81,7 @@ const translations = {
     lightboxClose: "Đóng",
     musicPlayerLabel: "Nhạc nền", musicTrackLabel: "Chọn bài nhạc",
     musicPrevious: "Bài trước", musicPlay: "Phát nhạc nền", musicPause: "Tạm dừng nhạc nền",
+    musicTapToPlay: "Ấn để phát nhạc", musicTapToPause: "Ấn để tạm dừng",
     musicNext: "Bài tiếp theo", musicPlayerReady: "Chọn phát để nghe",
     musicExpand: "Mở trình phát nhạc", musicCollapse: "Thu gọn trình phát nhạc",
     musicPlayerPlaying: "Đang phát", musicPlayerPaused: "Đã tạm dừng",
@@ -170,6 +171,7 @@ const translations = {
     lightboxClose: "Close",
     musicPlayerLabel: "Background music", musicTrackLabel: "Choose a track",
     musicPrevious: "Previous track", musicPlay: "Play background music", musicPause: "Pause background music",
+    musicTapToPlay: "Tap to play music", musicTapToPause: "Tap to pause",
     musicNext: "Next track", musicPlayerReady: "Press play to listen",
     musicExpand: "Expand music player", musicCollapse: "Collapse music player",
     musicPlayerPlaying: "Playing", musicPlayerPaused: "Paused",
@@ -259,6 +261,7 @@ const translations = {
     lightboxClose: "关闭",
     musicPlayerLabel: "背景音乐", musicTrackLabel: "选择曲目",
     musicPrevious: "上一首", musicPlay: "播放背景音乐", musicPause: "暂停背景音乐",
+    musicTapToPlay: "点击播放音乐", musicTapToPause: "点击暂停",
     musicNext: "下一首", musicPlayerReady: "点击播放收听",
     musicExpand: "展开音乐播放器", musicCollapse: "收起音乐播放器",
     musicPlayerPlaying: "正在播放", musicPlayerPaused: "已暂停",
@@ -472,6 +475,7 @@ const backgroundAudio = document.querySelector("#background-audio");
 const musicTrackSelect = document.querySelector("#music-track-select");
 const musicTrackLabel = document.querySelector("#music-player-track");
 const musicPlayerStatus = document.querySelector("#music-player-status");
+const musicPlayerHint = document.querySelector("#music-player-hint");
 const musicToggle = document.querySelector("#music-toggle");
 const musicPlayer = document.querySelector(".music-player");
 const musicCollapse = document.querySelector("#music-collapse");
@@ -501,6 +505,7 @@ function updateMusicButton(isPlaying) {
   musicToggle.textContent = isPlaying ? "Ⅱ" : "▶";
   musicToggle.setAttribute("aria-label", playerText(isPlaying ? "musicPause" : "musicPlay"));
   musicToggle.setAttribute("aria-pressed", String(isPlaying));
+  if (musicPlayerHint) musicPlayerHint.textContent = playerText(isPlaying ? "musicTapToPause" : "musicTapToPlay");
 }
 
 function playBackgroundMusic() {
