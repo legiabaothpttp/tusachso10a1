@@ -473,17 +473,17 @@ const musicToggle = document.querySelector("#music-toggle");
 const musicPlayer = document.querySelector(".music-player");
 const musicCollapse = document.querySelector("#music-collapse");
 const musicTracks = [
-  { title: "Thịnh Vượng Việt Nam Sáng Ngời", src: "audio/Thịnh Vượng Việt Nam Sáng Ngời.mp3" },
-  { title: "Bèo dạt mây trôi", src: "audio/beo-dat-may-troi.mp3" },
-  { title: "Một Vòng Việt Nam (Live At “Người Đàn Ông Hát”)", src: "audio/Một Vòng Việt Nam (Live At _Người Đàn Ông Hát_).mp3" },
-  { title: "Nhà Tôi Có Treo Một Lá Cờ", src: "audio/Nhà Tôi Có Treo Một Lá Cờ.mp3" },
-  { title: "Thu Cuối", src: "audio/Thu Cuối.mp3" },
-  { title: "Tháng Tư Là Lời Nói Dối Của Em (Piano Cover)", src: "audio/Tháng Tư Là Lời Nói Dối Của Em (Piano Cover).mp3" },
-  { title: "Việt Nam Quê Hương Tôi", src: "audio/Việt Nam Quê Hương Tôi.mp3" },
-  { title: "Việt Nam Tươi Đẹp", src: "audio/Việt Nam Tươi Đẹp.mp3" },
-  { title: "100 Years Love (Lofi Version)", src: "audio/100 Years Love (Lofi Version).mp3" },
-  { title: "In Love", src: "audio/In Love.mp3" },
-  { title: "Making my way", src: "audio/making-my-way.mp3" },
+  { title: "Thịnh Vượng Việt Nam Sáng Ngời", src: "Thịnh Vượng Việt Nam Sáng Ngời.mp3" },
+  { title: "Bèo dạt mây trôi", src: "beo-dat-may-troi.mp3" },
+  { title: "Một Vòng Việt Nam (Live At “Người Đàn Ông Hát”)", src: "Một Vòng Việt Nam (Live At _Người Đàn Ông Hát_).mp3" },
+  { title: "Nhà Tôi Có Treo Một Lá Cờ", src: "Nhà Tôi Có Treo Một Lá Cờ.mp3" },
+  { title: "Thu Cuối", src: "Thu Cuối.mp3" },
+  { title: "Tháng Tư Là Lời Nói Dối Của Em (Piano Cover)", src: "Tháng Tư Là Lời Nói Dối Của Em (Piano Cover).mp3" },
+  { title: "Việt Nam Quê Hương Tôi", src: "Việt Nam Quê Hương Tôi.mp3" },
+  { title: "Việt Nam Tươi Đẹp", src: "Việt Nam Tươi Đẹp.mp3" },
+  { title: "100 Years Love (Lofi Version)", src: "100 Years Love (Lofi Version).mp3" },
+  { title: "In Love", src: "In Love.mp3" },
+  { title: "Making my way", src: "making-my-way.mp3" },
   { title: "Supercar", src: "audio/supercar.flac" }
 ];
 let currentMusicTrack = 0;
